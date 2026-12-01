@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bab 2: يَوْمِيَّاتُنَا (Kegiatan Sehari-hari) — ARABI PLAY MTs Kelas VIII</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Amiri / Noto Naskh Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', '"Noto Naskh Arabic"', 'serif'],
+          },
+          colors: {
+            navy: {
+              950: '#071024',
+              900: '#0f1c3a',
+              800: '#16284f',
+              700: '#1e3668',
+              600: '#294785',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #071024;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.13) 0%, transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(245, 158, 11, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(22, 40, 79, 0.55) 0%, transparent 50%);
+      color: #F8FAFC;
+      padding-bottom: 96px;
+    }
+
+    .glass-panel {
+      background: rgba(15, 28, 58, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 14px 34px -10px rgba(3, 8, 22, 0.72);
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.15;
+    }
+
+    .islamic-dots {
+      background-image: radial-gradient(rgba(245, 158, 11, 0.14) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes pulseSound {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+
+    .audio-active {
+      background: linear-gradient(135deg, #f59e0b, #38bdf8) !important;
+      color: #071024 !important;
+      border-color: #fbbf24 !important;
+      font-weight: 800 !important;
+    }
+    .audio-active::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #fbbf24;
+      animation: pulseSound 1.1s infinite;
+    }
+
+    @keyframes waveBar {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .eq-bar {
+      width: 4px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #38bdf8;
+    }
+    .eq-playing .eq-bar {
+      background-color: #f59e0b;
+      animation: waveBar 0.75s ease-in-out infinite;
+    }
+    .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.45s; }
+    .eq-playing .eq-bar:nth-child(5) { animation-delay: 0.2s; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500 selection:text-navy-950">
+
+  <!-- Toast Notifikasi Non-Blocking -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-3 sm:px-0"></div>
+
+  <!-- TOP HEADER STICKY -->
+  <header class="sticky top-0 z-30 bg-navy-950/92 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Kiri: Kembali + Logo ARABI PLAY + Badge Bab 2 -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="index.html" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/5 hover:bg-amber-500/20 text-slate-300 hover:text-amber-300 border border-white/10 flex items-center justify-center transition shrink-0" title="Kembali ke Dashboard Utama">
+          <i class="fa-solid fa-arrow-left text-xs sm:text-sm"></i>
+        </a>
+
+        <div class="flex items-center gap-2.5">
+          <div class="hidden sm:flex w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-sky-400 p-[2px] shrink-0">
+            <div class="w-full h-full bg-navy-950 rounded-[10px] flex items-center justify-center">
+              <span class="arabic-text text-lg font-bold text-amber-400 leading-none pt-1">ع</span>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs sm:text-sm font-extrabold tracking-tight text-white">ARABI <span class="text-amber-400">PLAY</span></span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/35 text-[10px] font-extrabold">
+                Bab 2: <span class="arabic-text text-sm leading-none">يَوْمِيَّاتُنَا</span>
+              </span>
+            </div>
+            <p class="text-[10px] sm:text-[11px] text-slate-400">Kegiatan Sehari-hari • MTs Kelas VIII (KMA 183)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanan: Info File Audio + Statistik Gamifikasi -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="openAudioInfoModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-sky-400/15 hover:bg-sky-400/25 text-sky-300 border border-sky-400/35 text-[11px] font-extrabold flex items-center gap-1.5 transition cursor-pointer" title="Lihat Daftar 19 File MP3 di folder audio materi 2/">
+          <i class="fa-solid fa-headphones"></i>
+          <span class="hidden sm:inline">Daftar 19 File MP3</span>
+          <span class="sm:hidden">19 MP3</span>
+        </button>
+
+        <div class="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-navy-800 border border-amber-400/25 text-[11px] font-bold text-amber-300" title="Level Siswa">
+          <i class="fa-solid fa-crown"></i>
+          <span>Lv.<span id="hdr-level">1</span></span>
+        </div>
+        <div class="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-navy-800 border border-sky-400/25 text-[11px] font-bold text-sky-300" title="Total XP">
+          <i class="fa-solid fa-bolt"></i>
+          <span><span id="hdr-xp">0</span> XP</span>
+        </div>
+        <div class="hidden md:flex items-center gap-1 px-2 py-1.5 rounded-xl bg-navy-800 border border-emerald-400/25 text-[11px] font-bold text-emerald-300" title="Total Poin">
+          <i class="fa-solid fa-coins"></i>
+          <span><span id="hdr-points">0</span> Poin</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Bar Pembelajaran Bab 2 -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-2">
+      <div class="flex items-center justify-between text-[10px] text-slate-300 mb-1">
+        <span>Progres Penyelesaian Bab 2 (<span class="arabic-text text-amber-300">يَوْمِيَّاتُنَا</span>)</span>
+        <span id="hdr-progress-text" class="font-extrabold text-amber-400">0%</span>
+      </div>
+      <div class="w-full h-1.5 bg-navy-900 rounded-full overflow-hidden">
+        <div id="hdr-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- NAVIGASI SUBBAB HORIZONTAL STICKY (8 BAGIAN MATERI) -->
+    <div class="bg-navy-950/80 border-t border-white/5">
+      <nav aria-label="Navigasi Subbab Bab 2" class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="navigateSection('sec-pembuka')" id="nav-sec-pembuka" class="mod-tab-btn shrink-0 px-3 py-1.5 rounded-xl bg-amber-400 text-navy-950 font-extrabold text-[11px] flex items-center gap-1.5 transition cursor-pointer">
+          <span>1. Pembuka</span>
+        </button>
+        <button onclick="navigateSection('sec-mufradat')" id="nav-sec-mufradat" class="mod-tab-btn shrink-0 px-3 py-1.5 rounded-xl bg-navy-900 text-slate-300 hover:text-white border border-white/10 font-bold text-[11px] flex items-center gap-1.5 transition cursor-pointer">
+          <span>2. Mufradat (10)</span>
+          <span id="chk-sec-mufradat" class="hidden"><i class="fa-solid fa-circle-check text-emerald-400"></i></span>
+        </button>
+        <button onclick="navigateSection('sec-istima')" id="nav-sec-istima" class="mod-tab-btn shrink-0 px-3 py-1.5 rounded-xl bg-navy-900 text-slate-300 hover:text-white border border-white/10 font-bold text-[11px] flex items-center gap-1.5 transition cursor-pointer">
+          <span>3. Istima'</span>
+          <span id="chk-sec-istima" class="hidden"><i class="fa-solid fa-circle-check text-emerald-400"></i></span>
+        </button>
+        <button onclick="navigateSection('sec-qiraah')" id="nav-sec-qiraah" class="mod-tab-btn shrink-0 px-3 py-1.5 rounded-xl bg-navy-900 text-slate-300 hover:text-white border border-white/10 font-bold text-[11px] flex items-center gap-1.5 transition cursor-pointer">
+          <span>4. Qira'ah</span>
+          <span id="chk-sec-qiraah" class="hidden"><i class="fa-solid fa-circle-check text-emerald-400"></i></span>
+        </button>
+        <button onclick="navigateSection('sec-qawaid')" id="nav-sec-qawaid" class="mod-tab-btn shrink-0 px-3 py-1.5 rounded-xl bg-navy-900 text-slate-300 hover:text-white border border-white/10 font-bold text-[11px] flex items-center gap-1.5 transition cursor-pointer">
+          <span>5. Qawa'id</span>
+          <span id="chk-sec-qawaid" class="hidden"><i class="fa-solid fa-circle-check text-emerald-400"></i></span>
+        </button>
+        <button onclick="navigateSection('sec-games')" id="nav-sec-games" class="mod-tab-btn shrink-0 px-3 py-1.5 rounded-xl bg-navy-900 text-slate-300 hover:text-white border border-white/10 font-bold text-[11px] flex items-center gap-1.5 transition cursor-pointer">
+          <span>6. Mini Game (3)</span>
+          <span id="chk-sec-games" class="hidden"><i class="fa-solid fa-circle-check text-emerald-400"></i></span>
+        </button>
+        <button onclick="navigateSection('sec-evaluasi')" id="nav-sec-evaluasi" class="mod-tab-btn shrink-0 px-3 py-1.5 rounded-xl bg-navy-900 text-slate-300 hover:text-white border border-white/10 font-bold text-[11px] flex items-center gap-1.5 transition cursor-pointer">
+          <span>7. Evaluasi (10)</span>
+          <span id="chk-sec-evaluasi" class="hidden"><i class="fa-solid fa-circle-check text-emerald-400"></i></span>
+        </button>
+        <button onclick="navigateSection('sec-hasil')" id="nav-sec-hasil" class="mod-tab-btn shrink-0 px-3 py-1.5 rounded-xl bg-navy-900 text-slate-300 hover:text-white border border-white/10 font-bold text-[11px] flex items-center gap-1.5 transition cursor-pointer">
+          <span>8. Hasil Belajar</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN 1: HALAMAN PEMBUKA                                           -->
+    <!-- =================================================================== -->
+    <section id="sec-pembuka" class="mod-section glass-panel islamic-dots rounded-3xl p-5 sm:p-7 border border-amber-500/25 relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Kiri: Judul, Tujuan Pembelajaran & Tombol Mulai Belajar -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/35 text-xs font-extrabold">
+              الدَّرْسُ الثَّانِي • MTs Kelas VIII (KMA 183)
+            </span>
+            <span class="px-3 py-1 rounded-full bg-sky-400/15 text-sky-300 border border-sky-400/30 text-xs font-bold">
+              <i class="fa-solid fa-folder-open mr-1"></i>Folder Audio: <code class="text-amber-300">audio materi 2/audio1.mp3 – audio19.mp3</code>
+            </span>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <h2 class="arabic-text text-4xl sm:text-5xl font-bold text-amber-400 leading-tight">يَوْمِيَّاتُنَا</h2>
+              <button id="audio-btn-1" onclick="playBab2Audio(1, this)" class="relative px-3.5 py-2 rounded-2xl bg-sky-400/15 hover:bg-sky-400/25 text-sky-300 border border-sky-400/35 text-xs font-extrabold flex items-center gap-2 transition cursor-pointer" title="Putar Salam Pembuka Bab 2 (audio1.mp3)">
+                <i class="fa-solid fa-volume-high"></i>
+                <span>Salam Pembuka (#1)</span>
+              </button>
+            </div>
+            <p class="text-lg sm:text-2xl font-extrabold text-white mt-1">Yaumiyyātunā — Kegiatan Sehari-hari</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+              Pelajari kosakata rutinitas harian di rumah dan madrasah, menyimak dialog <em>istima'</em>, membaca teks <em>qira'ah</em>, kaidah <strong>Jumlah Ismiyyah</strong> &amp; <strong>Jumlah Fi'liyyah</strong>, serta uji pemahamanmu melalui 3 mini-game dan evaluasi akhir!
+            </p>
+          </div>
+
+          <!-- Daftar Tujuan Pembelajaran -->
+          <div class="bg-navy-950/85 rounded-2xl p-4 border border-white/10 space-y-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-bullseye text-amber-400"></i>
+              <span>Tujuan Pembelajaran Bab 2:</span>
+            </h3>
+            <ul class="text-xs text-slate-200 space-y-1.5 list-disc pl-5">
+              <li>Mengidentifikasi dan melafalkan kosakata (<span class="arabic-text text-amber-300">الْمُفْرَدَاتُ</span>) tentang kegiatan sehari-hari di rumah dan madrasah.</li>
+              <li>Memahami isi percakapan pendek (<span class="arabic-text text-amber-300">الِاسْتِمَاعُ</span>) tentang aktivitas rutin pagi hingga berangkat sekolah.</li>
+              <li>Membaca teks Arab berharakat (<span class="arabic-text text-amber-300">الْقِرَاءَةُ</span>) tentang rutinitas harian Ahmad dan menjawab pertanyaan bacaan.</li>
+              <li>Membedakan serta menyusun kalimat berpola <strong class="text-amber-300">الجُمْلَةُ الاسْمِيَّةُ</strong> dan <strong class="text-sky-300">الجُمْلَةُ الْفِعْلِيَّةُ</strong> dengan tepat.</li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="navigateSection('sec-mufradat')" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-navy-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-amber-500/25 transition cursor-pointer">
+              <i class="fa-solid fa-rocket"></i>
+              <span>Mulai Belajar</span>
+            </button>
+            <button onclick="navigateSection('sec-evaluasi')" class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-clipboard-check text-emerald-400"></i>
+              <span>Evaluasi Bab 2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kanan: Ilustrasi Siklus Rutinitas Siswa MTs -->
+        <div class="lg:col-span-5">
+          <div class="bg-navy-950/90 rounded-3xl p-4 sm:p-5 border border-sky-400/25 shadow-inner">
+            <svg viewBox="0 0 360 250" class="w-full h-auto rounded-2xl" role="img" aria-label="Ilustrasi Siklus Kegiatan Sehari-hari Siswa MTs">
+              <defs>
+                <linearGradient id="bgSky2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f1c3a" />
+                  <stop offset="100%" stop-color="#1e3668" />
+                </linearGradient>
+                <linearGradient id="sunGold2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+              </defs>
+              <rect width="360" height="250" rx="18" fill="url(#bgSky2)" />
+              <circle cx="62" cy="52" r="22" fill="url(#sunGold2)" />
+              <circle cx="62" cy="52" r="30" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+              <path d="M306 34 A17 17 0 1 0 322 55 A13 13 0 1 1 306 34 Z" fill="#38bdf8" />
+
+              <!-- 4 Kartu Rutinitas Harian -->
+              <rect x="20" y="94" width="74" height="114" rx="14" fill="#071024" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="57" y="132" text-anchor="middle" font-size="25">🕌</text>
+              <text x="57" y="160" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">04.30 Pagi</text>
+              <text x="57" y="176" text-anchor="middle" fill="#e2e8f0" font-size="9">Shalat Subuh</text>
+              <text x="57" y="193" text-anchor="middle" fill="#38bdf8" font-size="9">أُصَلِّي الصُّبْحَ</text>
+
+              <rect x="102" y="94" width="74" height="114" rx="14" fill="#071024" stroke="#10b981" stroke-width="1.5" />
+              <text x="139" y="132" text-anchor="middle" font-size="25">🍽️</text>
+              <text x="139" y="160" text-anchor="middle" fill="#34d399" font-size="10" font-weight="bold">06.00 Pagi</text>
+              <text x="139" y="176" text-anchor="middle" fill="#e2e8f0" font-size="9">Sarapan</text>
+              <text x="139" y="193" text-anchor="middle" fill="#38bdf8" font-size="9">الْفُطُورُ</text>
+
+              <rect x="184" y="94" width="74" height="114" rx="14" fill="#071024" stroke="#f59e0b" stroke-width="1.5" />
+              <text x="221" y="132" text-anchor="middle" font-size="25">🏫</text>
+              <text x="221" y="160" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">06.30 Pagi</text>
+              <text x="221" y="176" text-anchor="middle" fill="#e2e8f0" font-size="9">Ke Madrasah</text>
+              <text x="221" y="193" text-anchor="middle" fill="#38bdf8" font-size="9">الْمَدْرَسَةُ</text>
+
+              <rect x="266" y="94" width="74" height="114" rx="14" fill="#071024" stroke="#a855f7" stroke-width="1.5" />
+              <text x="303" y="132" text-anchor="middle" font-size="25">📚</text>
+              <text x="303" y="160" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="bold">19.30 Malam</text>
+              <text x="303" y="176" text-anchor="middle" fill="#e2e8f0" font-size="9">Belajar Malam</text>
+              <text x="303" y="193" text-anchor="middle" fill="#38bdf8" font-size="9">أُذَاكِرُ الدُّرُوسَ</text>
+
+              <rect x="20" y="218" width="320" height="22" rx="8" fill="#f59e0b" opacity="0.18" />
+              <text x="180" y="233" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="bold">
+                يَوْمِيَّاتُنَا فِي الْبَيْتِ وَالْمَدْرَسَةِ — Kegiatan Sehari-hari Siswa MTs
+              </text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN 2: MUFRADAT (10 KOSAKATA INTI • audio2.mp3 - audio11.mp3)   -->
+    <!-- =================================================================== -->
+    <section id="sec-mufradat" class="mod-section hidden glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Bagian 2 • الْمُفْرَدَاتُ (Audio #2 – #11)</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">10 Kosakata Kegiatan Sehari-hari (<span class="arabic-text">يَوْمِيَّاتُنَا</span>)</h3>
+          <p class="text-xs text-slate-300 mt-0.5">Klik kartu kosakata untuk melihat contoh kalimatnya, atau klik tombol speaker (<code class="text-amber-300">audio2.mp3–audio11.mp3</code>) untuk mendengarkan pelafalan.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="playAudioRange(2, 11)" class="px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/35 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-play"></i>
+            <span>Putar Semua Mufradat (#2–#11)</span>
+          </button>
+          <button onclick="stopAllBab2Audio()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 text-xs font-bold cursor-pointer" title="Hentikan Audio">
+            <i class="fa-solid fa-stop"></i>
+          </button>
+          <button onclick="completeSection('sec-mufradat', 25)" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/35 text-xs font-extrabold cursor-pointer">
+            <i class="fa-solid fa-check-double mr-1"></i> Selesai (+25 XP)
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Kategori Mufradat -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="filterMufradat('all', this)" class="muf-cat-btn px-3.5 py-1.5 rounded-xl bg-amber-400 text-navy-950 text-xs font-extrabold cursor-pointer">Semua (10 Kosakata • #2–#11)</button>
+        <button onclick="filterMufradat('rumah', this)" class="muf-cat-btn px-3.5 py-1.5 rounded-xl bg-white/10 text-slate-300 text-xs font-bold cursor-pointer">Aktivitas Pagi &amp; Rumah</button>
+        <button onclick="filterMufradat('sekolah', this)" class="muf-cat-btn px-3.5 py-1.5 rounded-xl bg-white/10 text-slate-300 text-xs font-bold cursor-pointer">Aktivitas di Madrasah</button>
+        <button onclick="filterMufradat('malam', this)" class="muf-cat-btn px-3.5 py-1.5 rounded-xl bg-white/10 text-slate-300 text-xs font-bold cursor-pointer">Sore &amp; Malam Hari</button>
+      </div>
+
+      <!-- Grid 10 Kartu Mufradat -->
+      <div id="mufradat-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN 3: ISTIMA' (AUDIO UTAMA audio12.mp3 + 4 SOAL PEMAHAMAN)      -->
+    <!-- =================================================================== -->
+    <section id="sec-istima" class="mod-section hidden glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Bagian 3 • الِاسْتِمَاعُ (Audio #12)</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Simak Percakapan Pendek Tentang Kegiatan Sehari-hari</h3>
+          <p class="text-xs text-slate-300 mt-0.5">Putar audio percakapan (<code class="text-amber-300">audio materi 2/audio12.mp3</code>), lalu jawab 4 soal pemahaman menyimak di bawahnya.</p>
+        </div>
+        <button onclick="completeSection('sec-istima', 25)" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/35 text-xs font-extrabold cursor-pointer">
+          <i class="fa-solid fa-check-double mr-1"></i> Tandai Selesai (+25 XP)
+        </button>
+      </div>
+
+      <!-- Pemutar Audio Utama Istima' (audio12.mp3) -->
+      <div class="bg-navy-950/90 rounded-3xl p-5 border border-sky-400/30 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-sky-400 text-navy-950 flex items-center justify-center text-xl shadow-lg shrink-0">
+              <i class="fa-solid fa-headphones-simple"></i>
+            </div>
+            <div>
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-extrabold">#12 • audio materi 2/audio12.mp3</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-white mt-0.5">الْحِوَارُ عَنْ يَوْمِيَّاتِنَا (Dialog Hasan &amp; Umar)</h4>
+              <p id="istima-status-label" class="text-xs text-slate-400">Siap diputar • Klik Putar Audio untuk menyimak dialog</p>
+            </div>
+          </div>
+
+          <!-- Visualizer & Tombol Putar / Jeda -->
+          <div class="flex items-center gap-2.5">
+            <div id="istima-eq" class="flex items-end gap-1 h-6 px-2" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+
+            <button id="btn-istima-play" onclick="toggleIstimaAudio()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-navy-950 font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20 cursor-pointer">
+              <i id="icon-istima-play" class="fa-solid fa-play"></i>
+              <span id="text-istima-play">Putar Audio</span>
+            </button>
+
+            <button onclick="restartIstimaAudio()" class="px-3 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 text-slate-200 border border-white/10 text-xs font-bold cursor-pointer" title="Ulang dari awal">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar Audio -->
+        <div class="space-y-1">
+          <div class="w-full h-2 bg-navy-900 rounded-full overflow-hidden">
+            <div id="istima-audio-bar" class="h-full bg-gradient-to-r from-sky-400 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+            <span id="istima-time-cur">00:00</span>
+            <span>Audio Utama Istima' (#12)</span>
+          </div>
+        </div>
+
+        <!-- Toggle Transkrip & Terjemahan (Tersembunyi di Awal) -->
+        <div class="pt-2 border-t border-white/10">
+          <button onclick="toggleIstimaTranscript()" id="btn-toggle-transcript" class="text-xs font-bold text-sky-300 hover:text-amber-300 flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-eye"></i>
+            <span>Lihat Transkrip &amp; Terjemahan</span>
+          </button>
+
+          <div id="istima-transcript-box" class="hidden mt-3 space-y-2.5 bg-navy-900/90 rounded-2xl p-4 border border-white/10">
+            <div class="p-2.5 rounded-xl bg-navy-950/70">
+              <span class="text-[11px] font-bold text-sky-300">حَسَنٌ (Hasan):</span>
+              <p class="arabic-text text-lg sm:text-xl font-bold text-white">السَّلَامُ عَلَيْكُمْ يَا عُمَرُ، مَتَى تَسْتَيْقِظُ مِنَ النَّوْمِ كُلَّ يَوْمٍ؟</p>
+              <p class="text-xs text-slate-300">Assalamu'alaikum wahai Umar, kapan kamu bangun tidur setiap hari?</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-navy-950/70">
+              <span class="text-[11px] font-bold text-amber-300">عُمَرُ (Umar):</span>
+              <p class="arabic-text text-lg sm:text-xl font-bold text-white">وَعَلَيْكُمُ السَّلَامُ، أَسْتَيْقِظُ فِي السَّاعَةِ الرَّابِعَةِ وَالنِّصْفِ صَبَاحًا، ثُمَّ أَتَوَضَّأُ وَأُصَلِّي الصُّبْحَ جَمَاعَةً.</p>
+              <p class="text-xs text-slate-300">Wa'alaikumussalam, saya bangun pukul 04.30 pagi, kemudian berwudu dan salat Subuh berjamaah.</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-navy-950/70">
+              <span class="text-[11px] font-bold text-sky-300">حَسَنٌ (Hasan):</span>
+              <p class="arabic-text text-lg sm:text-xl font-bold text-white">وَمَاذَا تَفْعَلُ بَعْدَ صَلَاةِ الصُّبْحِ؟</p>
+              <p class="text-xs text-slate-300">Dan apa yang kamu lakukan setelah salat Subuh?</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-navy-950/70">
+              <span class="text-[11px] font-bold text-amber-300">عُمَرُ (Umar):</span>
+              <p class="arabic-text text-lg sm:text-xl font-bold text-white">أَسْتَحِمُّ فِي الْحَمَّامِ وَأَرْتَدِي مَلَابِسَ الْمَدْرَسَةِ، ثُمَّ أَتَنَاوَلُ الْفُطُورَ مَعَ أُسْرَتِي وَأَذْهَبُ إِلَى الْمَدْرَسَةِ فِي السَّاعَةِ السَّادِسَةِ وَالنِّصْفِ.</p>
+              <p class="text-xs text-slate-300">Saya mandi di kamar mandi dan memakai seragam sekolah, kemudian sarapan bersama keluargaku dan pergi ke madrasah pukul 06.30.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Soal Pemahaman Audio Istima' -->
+      <div class="space-y-3">
+        <h4 class="text-sm font-extrabold text-amber-300"><i class="fa-solid fa-circle-question mr-1.5"></i>Latihan Pemahaman Audio Istima' (4 Soal)</h4>
+        <div id="istima-quiz-container" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN 4: QIRA'AH (3 PARAGRAF BERAUDIO #13-#15 + 4 SOAL PEMAHAMAN)  -->
+    <!-- =================================================================== -->
+    <section id="sec-qiraah" class="mod-section hidden glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Bagian 4 • الْقِرَاءَةُ (Audio #13 – #15)</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Teks Bacaan: <span class="arabic-text text-amber-400">يَوْمِيَّاتُ أَحْمَدَ فِي الْبَيْتِ وَالْمَدْرَسَةِ</span></h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="playAudioRange(13, 15)" class="px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/35 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-play"></i>
+            <span>Putar Semua Teks (#13–#15)</span>
+          </button>
+          <button onclick="toggleAllQiraahMeaning()" id="btn-qiraah-meaning" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 border border-white/15 text-xs font-bold cursor-pointer">
+            <i class="fa-solid fa-eye mr-1"></i> Sembunyikan Terjemahan
+          </button>
+          <button onclick="completeSection('sec-qiraah', 25)" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/35 text-xs font-extrabold cursor-pointer">
+            <i class="fa-solid fa-check-double mr-1"></i> Selesai (+25 XP)
+          </button>
+        </div>
+      </div>
+
+      <!-- Teks Bacaan Berharakat Lengkap + Toggle Terjemahan Per Paragraf -->
+      <div id="qiraah-passage-list" class="space-y-3"></div>
+
+      <!-- Kosakata Kunci Bacaan -->
+      <div class="bg-navy-950/75 rounded-2xl p-4 border border-white/10">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300 mb-3">Kosakata Kunci Dalam Teks Qira'ah</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <div class="p-2.5 rounded-xl bg-navy-900 border border-white/10 flex items-center justify-between">
+            <span class="arabic-text text-base font-bold text-amber-300">طَالِبٌ نَشِيطٌ</span>
+            <span class="text-slate-300">Siswa yang rajin</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-navy-900 border border-white/10 flex items-center justify-between">
+            <span class="arabic-text text-base font-bold text-amber-300">بِاجْتِهَادٍ</span>
+            <span class="text-slate-300">Dengan bersungguh-sungguh</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-navy-900 border border-white/10 flex items-center justify-between">
+            <span class="arabic-text text-base font-bold text-amber-300">الْمَقْصَفُ</span>
+            <span class="text-slate-300">Kantin sekolah</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-navy-900 border border-white/10 flex items-center justify-between">
+            <span class="arabic-text text-base font-bold text-amber-300">الْمَكْتَبَةُ</span>
+            <span class="text-slate-300">Perpustakaan</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-navy-900 border border-white/10 flex items-center justify-between">
+            <span class="arabic-text text-base font-bold text-amber-300">يُذَاكِرُ دُرُوسَهُ</span>
+            <span class="text-slate-300">Mengulang pelajarannya</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-navy-900 border border-white/10 flex items-center justify-between">
+            <span class="arabic-text text-base font-bold text-amber-300">مُبَكِّرًا</span>
+            <span class="text-slate-300">Lebih awal / pagi-pagi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Soal Pemahaman Bacaan -->
+      <div class="bg-navy-950/80 rounded-2xl p-4 sm:p-5 border border-emerald-400/25 space-y-3">
+        <h4 class="text-sm font-extrabold text-emerald-300"><i class="fa-solid fa-book-open-reader mr-1.5"></i>Latihan Pemahaman Bacaan (4 Soal)</h4>
+        <div id="qiraah-quiz-container" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN 5: QAWA'ID (الجُمْلَةُ الاسْمِيَّةُ & الجُمْلَةُ الْفِعْلِيَّةُ • #16-#19) -->
+    <!-- =================================================================== -->
+    <section id="sec-qawaid" class="mod-section hidden glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Bagian 5 • الْقَوَاعِدُ (Audio #16 – #19)</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">
+            <span class="arabic-text text-amber-400">الجُمْلَةُ الاسْمِيَّةُ</span> (Jumlah Ismiyyah) &amp; <span class="arabic-text text-sky-300">الجُمْلَةُ الْفِعْلِيَّةُ</span> (Jumlah Fi'liyyah)
+          </h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="playAudioRange(16, 19)" class="px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/35 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-play"></i>
+            <span>Putar Semua Contoh (#16–#19)</span>
+          </button>
+          <button onclick="completeSection('sec-qawaid', 25)" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/35 text-xs font-extrabold cursor-pointer">
+            <i class="fa-solid fa-check-double mr-1"></i> Selesai (+25 XP)
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabel Perbandingan Pola Kalimat + 4 Contoh Audio (#16 - #19) -->
+      <div class="overflow-x-auto rounded-2xl border border-white/10">
+        <table class="w-full text-left border-collapse min-w-[640px] text-xs">
+          <thead>
+            <tr class="bg-navy-950 text-amber-300 border-b border-white/10">
+              <th class="p-3.5 w-40">Aspek Perbedaan</th>
+              <th class="p-3.5"><span class="arabic-text text-base">الجُمْلَةُ الاسْمِيَّةُ</span> (Jumlah Ismiyyah)</th>
+              <th class="p-3.5 text-sky-300"><span class="arabic-text text-base">الجُمْلَةُ الْفِعْلِيَّةُ</span> (Jumlah Fi'liyyah)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 bg-navy-900/60">
+            <tr>
+              <td class="p-3.5 font-extrabold text-white">Pengertian</td>
+              <td class="p-3.5 text-slate-200">Kalimat yang diawali oleh <strong class="text-amber-300">Isim</strong> (kata benda, nama orang, atau kata ganti).</td>
+              <td class="p-3.5 text-slate-200">Kalimat yang diawali oleh <strong class="text-sky-300">Fi'il</strong> (kata kerja).</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-extrabold text-white">Pola Kalimat</td>
+              <td class="p-3.5"><span class="arabic-text text-lg font-bold text-amber-300">مُبْتَدَأٌ (Isim) + خَبَرٌ</span></td>
+              <td class="p-3.5"><span class="arabic-text text-lg font-bold text-sky-300">فِعْلٌ (Kata Kerja) + فَاعِلٌ (Pelaku) + مَفْعُولٌ بِهِ</span></td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-extrabold text-white">Contoh Kalimat 1</td>
+              <td class="p-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="arabic-text text-lg font-bold text-white"><span class="text-amber-400 underline">أَحْمَدُ</span> يَذْهَبُ إِلَى الْمَدْرَسَةِ صَبَاحًا.</p>
+                    <span class="text-slate-400">Ahmad pergi ke madrasah pada pagi hari.</span>
+                  </div>
+                  <button id="audio-btn-16" onclick="playBab2Audio(16, this)" class="relative px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-400/35 text-[10px] font-extrabold shrink-0 cursor-pointer" title="Putar audio16.mp3">
+                    <i class="fa-solid fa-volume-high mr-1"></i>#16
+                  </button>
+                </div>
+              </td>
+              <td class="p-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="arabic-text text-lg font-bold text-white"><span class="text-sky-300 underline">يَذْهَبُ</span> أَحْمَدُ إِلَى الْمَدْرَسَةِ صَبَاحًا.</p>
+                    <span class="text-slate-400">Ahmad pergi ke madrasah pada pagi hari.</span>
+                  </div>
+                  <button id="audio-btn-18" onclick="playBab2Audio(18, this)" class="relative px-2.5 py-1.5 rounded-xl bg-sky-400/15 hover:bg-sky-400/30 text-sky-300 border border-sky-400/35 text-[10px] font-extrabold shrink-0 cursor-pointer" title="Putar audio18.mp3">
+                    <i class="fa-solid fa-volume-high mr-1"></i>#18
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-extrabold text-white">Contoh Kalimat 2</td>
+              <td class="p-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="arabic-text text-lg font-bold text-white"><span class="text-amber-400 underline">الطَّالِبَةُ</span> تَقْرَأُ الْكِتَابَ فِي الْمَكْتَبَةِ.</p>
+                    <span class="text-slate-400">Siswi itu membaca buku di perpustakaan.</span>
+                  </div>
+                  <button id="audio-btn-17" onclick="playBab2Audio(17, this)" class="relative px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-400/35 text-[10px] font-extrabold shrink-0 cursor-pointer" title="Putar audio17.mp3">
+                    <i class="fa-solid fa-volume-high mr-1"></i>#17
+                  </button>
+                </div>
+              </td>
+              <td class="p-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="arabic-text text-lg font-bold text-white"><span class="text-sky-300 underline">تَقْرَأُ</span> الطَّالِبَةُ الْكِتَابَ فِي الْمَكْتَبَةِ.</p>
+                    <span class="text-slate-400">Siswi itu membaca buku di perpustakaan.</span>
+                  </div>
+                  <button id="audio-btn-19" onclick="playBab2Audio(19, this)" class="relative px-2.5 py-1.5 rounded-xl bg-sky-400/15 hover:bg-sky-400/30 text-sky-300 border border-sky-400/35 text-[10px] font-extrabold shrink-0 cursor-pointer" title="Putar audio19.mp3">
+                    <i class="fa-solid fa-volume-high mr-1"></i>#19
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Latihan Interaktif 6 Soal Membedakan Jumlah Ismiyyah & Jumlah Fi'liyyah -->
+      <div class="bg-navy-950/90 rounded-2xl p-4 sm:p-5 border border-white/10 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="text-sm font-extrabold text-amber-300"><i class="fa-solid fa-code-compare mr-1.5"></i>Latihan Interaktif: Bedakan Jumlah Ismiyyah &amp; Jumlah Fi'liyyah (6 Soal)</h4>
+          <span class="text-xs text-slate-400">Perhatikan kata pertama di paling kanan!</span>
+        </div>
+        <div id="qawaid-drill-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN 6: MINI GAME (3 PERMAINAN EDUKATIF)                          -->
+    <!-- =================================================================== -->
+    <section id="sec-games" class="mod-section hidden space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button onclick="selectMiniGame(1)" id="gbtn-1" class="g-tab-btn p-4 rounded-2xl bg-amber-400 text-navy-950 font-extrabold text-left transition cursor-pointer shadow-lg shadow-amber-500/20">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span>GAME 1</span>
+            <i class="fa-solid fa-image"></i>
+          </div>
+          <p class="text-sm font-extrabold">Tebak Aktivitas</p>
+        </button>
+
+        <button onclick="selectMiniGame(2)" id="gbtn-2" class="g-tab-btn p-4 rounded-2xl bg-navy-900 text-white border border-white/10 font-bold text-left transition cursor-pointer">
+          <div class="flex items-center justify-between text-xs text-sky-300 mb-1">
+            <span>GAME 2</span>
+            <i class="fa-solid fa-list-ol"></i>
+          </div>
+          <p class="text-sm font-extrabold">Susun Rutinitas (5 Langkah)</p>
+        </button>
+
+        <button onclick="selectMiniGame(3)" id="gbtn-3" class="g-tab-btn p-4 rounded-2xl bg-navy-900 text-white border border-white/10 font-bold text-left transition cursor-pointer">
+          <div class="flex items-center justify-between text-xs text-emerald-300 mb-1">
+            <span>GAME 3</span>
+            <i class="fa-solid fa-puzzle-piece"></i>
+          </div>
+          <p class="text-sm font-extrabold">Tantangan Kalimat</p>
+        </button>
+      </div>
+
+      <div id="minigame-stage" class="glass-panel rounded-3xl p-5 sm:p-7"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN 7: EVALUASI AKHIR BAB 2 (10 SOAL TERPADU)                    -->
+    <!-- =================================================================== -->
+    <section id="sec-evaluasi" class="mod-section hidden glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Bagian 7 • التَّقْوِيمُ النِّهَائِيُّ</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Evaluasi Akhir Bab 2 (<span class="arabic-text">يَوْمِيَّاتُنَا</span>)</h3>
+          <p class="text-xs text-slate-300 mt-0.5">10 soal terpadu mencakup: Pilihan Ganda, Mencocokkan Kosakata, Melengkapi Kalimat Rumpang, Memahami Bacaan, dan Jumlah Ismiyyah / Fi'liyyah.</p>
+        </div>
+        <span class="px-3 py-1.5 rounded-xl bg-navy-950 border border-amber-400/30 text-xs font-extrabold text-amber-300">10 Soal Evaluasi</span>
+      </div>
+
+      <div id="evaluasi-questions-list" class="space-y-4"></div>
+
+      <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+        <button onclick="resetEvaluasiForm()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-300 cursor-pointer">
+          <i class="fa-solid fa-rotate-left mr-1"></i> Reset Jawaban
+        </button>
+        <button onclick="submitEvaluasiBab2()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-navy-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 cursor-pointer">
+          <i class="fa-solid fa-paper-plane mr-1.5"></i> Kumpulkan &amp; Lihat Nilai
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN 8: HASIL BELAJAR (KARTU RAPOR BAB 2)                         -->
+    <!-- =================================================================== -->
+    <section id="sec-hasil" class="mod-section hidden glass-panel rounded-3xl p-5 sm:p-7 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Bagian 8 • نَتِيجَةُ التَّعَلُّمِ</span>
+          <h3 class="text-lg sm:text-2xl font-extrabold text-white mt-0.5">Rapor Hasil Belajar Bab 2 (<span class="arabic-text">يَوْمِيَّاتُنَا</span>)</h3>
+        </div>
+        <button onclick="navigateSection('sec-evaluasi')" class="px-4 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/35 text-xs font-extrabold cursor-pointer">
+          <i class="fa-solid fa-pen-to-square mr-1"></i> Kerjakan / Ulangi Evaluasi
+        </button>
+      </div>
+
+      <!-- 4 Metrik Utama Rapor -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-navy-950/90 rounded-2xl p-4 border border-amber-400/30 text-center">
+          <span class="text-xs text-slate-400 block">Nilai Akhir</span>
+          <p id="res-final-score" class="text-3xl sm:text-4xl font-extrabold text-amber-400 mt-1">0</p>
+          <span class="text-[11px] text-slate-400">Skala 0 – 100</span>
+        </div>
+
+        <div class="bg-navy-950/90 rounded-2xl p-4 border border-emerald-400/30 text-center">
+          <span class="text-xs text-slate-400 block">Jawaban Benar &amp; Salah</span>
+          <p class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            <span id="res-correct" class="text-emerald-400">0</span> <span class="text-base text-slate-500">/</span> <span id="res-wrong" class="text-rose-400">0</span>
+          </p>
+          <span class="text-[11px] text-slate-400">Benar / Salah</span>
+        </div>
+
+        <div class="bg-navy-950/90 rounded-2xl p-4 border border-sky-400/30 text-center">
+          <span class="text-xs text-slate-400 block">Total Poin &amp; XP</span>
+          <p class="text-2xl sm:text-3xl font-extrabold text-sky-300 mt-1">
+            <span id="res-total-points">0</span> <span class="text-xs text-amber-300">(<span id="res-total-xp">0</span> XP)</span>
+          </p>
+          <span class="text-[11px] text-slate-400">Tersinkron ke Dashboard</span>
+        </div>
+
+        <div class="bg-navy-950/90 rounded-2xl p-4 border border-purple-400/30 text-center">
+          <span class="text-xs text-slate-400 block">Penyelesaian Materi</span>
+          <p id="res-completion-pct" class="text-3xl sm:text-4xl font-extrabold text-purple-300 mt-1">0%</p>
+          <span class="text-[11px] text-slate-400">Seluruh Modul Bab 2</span>
+        </div>
+      </div>
+
+      <!-- Badge Prestasi Bab 2 -->
+      <div class="bg-navy-950/80 rounded-2xl p-4 border border-white/10">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-3">Badge Prestasi Bab 2</h4>
+        <div id="res-badges-row" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs"></div>
+      </div>
+
+      <!-- Pesan Motivasi Personal -->
+      <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 rounded-2xl p-5 border border-amber-400/30 flex flex-col sm:flex-row items-center gap-4">
+        <div id="res-motivation-icon" class="text-4xl shrink-0">🌟</div>
+        <div class="text-center sm:text-left">
+          <h4 id="res-motivation-title" class="text-base font-extrabold text-amber-300">Ayo Selesaikan Materi &amp; Evaluasi Bab 2!</h4>
+          <p id="res-motivation-desc" class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+            Pelajari setiap bagian mulai dari Mufradat, Istima', Qira'ah, Qawa'id, hingga Evaluasi Akhir untuk melihat nilai, badge prestasi, dan pesan pencapaianmu di sini.
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigasi Bawah Rapor -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <a href="index.html" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs flex items-center gap-2 transition">
+          <i class="fa-solid fa-house"></i>
+          <span>Kembali ke Dashboard</span>
+        </a>
+        <a href="materi3.html" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-sky-300 hover:from-amber-400 hover:to-amber-300 text-navy-950 font-extrabold text-xs flex items-center gap-2 transition">
+          <span>Lanjut ke Bab 3: الْهِوَايَةُ</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL 1: INFO FILE AUDIO (folder 'audio materi 2/audio1.mp3' s/d 'audio19.mp3') -->
+  <div id="modal-audio-info" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-navy-950/85 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-navy-900 border border-sky-400/30 w-full max-w-3xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3.5 border-b border-white/10 shrink-0">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <i class="fa-solid fa-folder-open text-amber-400"></i>
+            <span>Daftar 19 File MP3 (<code class="text-sky-300">audio materi 2/audio1.mp3 – audio19.mp3</code>)</span>
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">Pemetaan berurutan 19 file audio dari Halaman Pembuka hingga Qawa'id Bab 2 (<span class="arabic-text">يَوْمِيَّاتُنَا</span>)</p>
+        </div>
+        <button onclick="closeModalById('modal-audio-info')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 border-b border-white/10 shrink-0">
+        <div class="flex gap-2">
+          <button onclick="playAudioRange(1, 19)" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 text-xs font-extrabold cursor-pointer">
+            <i class="fa-solid fa-play mr-1"></i> Putar Berantai #1–#19
+          </button>
+          <button onclick="stopAllBab2Audio()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 text-xs font-bold cursor-pointer">
+            <i class="fa-solid fa-stop mr-1"></i> Stop
+          </button>
+        </div>
+        <span class="text-xs text-slate-300 font-bold">Total: <strong class="text-amber-400">19 File MP3</strong></span>
+      </div>
+      <div id="audio-info-list" class="overflow-y-auto mt-3 space-y-2 pr-1 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: NAVIGASI MATERI BAB 1 - BAB 6 (DARI TOMBOL FOOTER 'MATERI') -->
+  <div id="modal-materi-nav" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-navy-950/85 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-navy-900 border border-amber-400/30 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3.5 border-b border-white/10">
+        <div>
+          <h3 class="text-base font-extrabold text-white">Daftar Bab Bahasa Arab MTs Kelas VIII</h3>
+          <p class="text-xs text-slate-400">Pilih halaman materi yang ingin dipelajari</p>
+        </div>
+        <button onclick="closeModalById('modal-materi-nav')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4 text-xs">
+        <a href="materi1.html" class="p-3 rounded-2xl bg-navy-950/80 hover:bg-navy-800 border border-white/10 flex items-center justify-between">
+          <div><span class="text-slate-400 block">Bab 1</span><strong class="text-white">السَّاعَةُ (Jam &amp; Waktu)</strong></div>
+          <i class="fa-solid fa-arrow-right text-sky-400"></i>
+        </a>
+        <a href="materi2.html" class="p-3 rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-between">
+          <div><span class="text-amber-300 font-bold block">Bab 2 (Aktif)</span><strong class="text-white">يَوْمِيَّاتُنَا (Kegiatan)</strong></div>
+          <i class="fa-solid fa-circle-check text-amber-400"></i>
+        </a>
+        <a href="materi3.html" class="p-3 rounded-2xl bg-navy-950/80 hover:bg-navy-800 border border-white/10 flex items-center justify-between">
+          <div><span class="text-slate-400 block">Bab 3</span><strong class="text-white">الْهِوَايَةُ (Hobi)</strong></div>
+          <i class="fa-solid fa-arrow-right text-sky-400"></i>
+        </a>
+        <a href="materi4.html" class="p-3 rounded-2xl bg-navy-950/80 hover:bg-navy-800 border border-white/10 flex items-center justify-between">
+          <div><span class="text-slate-400 block">Bab 4</span><strong class="text-white">الرِّيَاضَةُ (Olahraga)</strong></div>
+          <i class="fa-solid fa-arrow-right text-sky-400"></i>
+        </a>
+        <a href="materi5.html" class="p-3 rounded-2xl bg-navy-950/80 hover:bg-navy-800 border border-white/10 flex items-center justify-between">
+          <div><span class="text-slate-400 block">Bab 5</span><strong class="text-white">الْمِهْنَةُ (Profesi)</strong></div>
+          <i class="fa-solid fa-arrow-right text-sky-400"></i>
+        </a>
+        <a href="materi6.html" class="p-3 rounded-2xl bg-navy-950/80 hover:bg-navy-800 border border-white/10 flex items-center justify-between">
+          <div><span class="text-slate-400 block">Bab 6</span><strong class="text-white">عِيَادَةُ الْمَرْضَى</strong></div>
+          <i class="fa-solid fa-arrow-right text-sky-400"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PROFILE SISWA & REKAP NILAI -->
+  <div id="modal-profile" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-navy-950/85 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-navy-900 border border-white/15 w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[86vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3.5 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-user-graduate"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">Profil Siswa &amp; Rekap Nilai Bab 2</h3>
+            <p class="text-xs text-slate-400">Tersinkron otomatis dengan Dashboard Utama (index.html)</p>
+          </div>
+        </div>
+        <button onclick="closeModalById('modal-profile')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="profile-modal-body" class="mt-4 space-y-4 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- FIXED BOTTOM FOOTER (TEPAT 3 TOMBOL: DASHBOARD, MATERI, PROFILE) -->
+  <nav aria-label="Navigasi Bawah Utama" class="fixed bottom-0 inset-x-0 z-30 bg-navy-950/95 backdrop-blur-xl border-t border-white/10">
+    <div class="max-w-lg mx-auto px-4 py-2 grid grid-cols-3 gap-2">
+      <!-- 1. Dashboard -->
+      <a href="index.html" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl text-slate-400 hover:text-white hover:bg-white/5 border border-transparent transition">
+        <i class="fa-solid fa-house text-base mb-0.5"></i>
+        <span class="text-[11px] font-bold tracking-wide">Dashboard</span>
+      </a>
+
+      <!-- 2. Materi (Aktif di Bab 2) -->
+      <button onclick="openMateriNavModal()" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/35 transition cursor-pointer">
+        <i class="fa-solid fa-book-open text-base mb-0.5"></i>
+        <span class="text-[11px] font-extrabold tracking-wide">Materi</span>
+      </button>
+
+      <!-- 3. Profile -->
+      <button onclick="openProfileModal()" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl text-slate-400 hover:text-white hover:bg-white/5 border border-transparent transition cursor-pointer">
+        <i class="fa-solid fa-user-circle text-base mb-0.5"></i>
+        <span class="text-[11px] font-bold tracking-wide">Profile</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- JAVASCRIPT UTAMA BAB 2 -->
+  <script>
+    // =========================================================================
+    // 1. SISTEM AUDIO LOKAL ('audio materi 2/audio1.mp3' s/d 'audio19.mp3') + TTS
+    // =========================================================================
+    const AUDIO_DIR = 'audio materi 2';
+
+    const RAW_AUDIO_BAB2 = [
+      // #1: Halaman Pembuka
+      {
+        section: '1. Halaman Pembuka',
+        arabic: 'يَوْمِيَّاتُنَا - أَهْلًا وَسَهْلًا بِكُمْ فِي دَرْسِ الْيَوْمِيَّاتِ',
+        meaning: 'Kegiatan Sehari-hari - Selamat datang di pelajaran tentang aktivitas sehari-hari'
+      },
+      // #2 - #11: 10 Kosakata Inti Mufradat
+      {
+        section: '2. Mufradat (#1)',
+        cat: 'rumah',
+        icon: '🛏️',
+        arabic: 'أَسْتَيْقِظُ مِنَ النَّوْمِ',
+        tr: 'Astaiqiẓu minan-naumi',
+        meaning: 'Bangun tidur',
+        example: 'أَسْتَيْقِظُ مِنَ النَّوْمِ فِي السَّاعَةِ الرَّابِعَةِ وَالنِّصْفِ صَبَاحًا.'
+      },
+      {
+        section: '2. Mufradat (#2)',
+        cat: 'rumah',
+        icon: '🚿',
+        arabic: 'أَسْتَحِمُّ فِي الْحَمَّامِ',
+        tr: 'Astaḥimmu fil-ḥammāmi',
+        meaning: 'Mandi di kamar mandi',
+        example: 'أَسْتَحِمُّ فِي الْحَمَّامِ قَبْلَ الذَّهَابِ إِلَى الْمَدْرَسَةِ.'
+      },
+      {
+        section: '2. Mufradat (#3)',
+        cat: 'rumah',
+        icon: '🍳',
+        arabic: 'أَتَنَاوَلُ الْفُطُورَ',
+        tr: 'Atanāwalul-fuṭūra',
+        meaning: 'Sarapan pagi',
+        example: 'أَتَنَاوَلُ الْفُطُورَ مَعَ أُسْرَتِي فِي الْمَطْبَخِ صَبَاحًا.'
+      },
+      {
+        section: '2. Mufradat (#4)',
+        cat: 'sekolah',
+        icon: '🚶',
+        arabic: 'أَذْهَبُ إِلَى الْمَدْرَسَةِ',
+        tr: 'Adzhabu ilal-madrasati',
+        meaning: 'Pergi ke sekolah',
+        example: 'أَذْهَبُ إِلَى الْمَدْرَسَةِ فِي السَّاعَةِ السَّادِسَةِ وَالنِّصْفِ.'
+      },
+      {
+        section: '2. Mufradat (#5)',
+        cat: 'sekolah',
+        icon: '🎓',
+        arabic: 'أَدْرُسُ فِي الْفَصْلِ',
+        tr: 'Adrusu fil-faṣli',
+        meaning: 'Belajar di kelas',
+        example: 'أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ فِي الْفَصْلِ بِاجْتِهَادٍ.'
+      },
+      {
+        section: '2. Mufradat (#6)',
+        cat: 'sekolah',
+        icon: '📖',
+        arabic: 'أَقْرَأُ الْكُتُبَ فِي الْمَكْتَبَةِ',
+        tr: 'Aqra’ul-kutuba fil-maktabati',
+        meaning: 'Membaca buku di perpustakaan',
+        example: 'أَقْرَأُ الْكُتُبَ فِي الْمَكْتَبَةِ وَقْتَ الِاسْتِرَاحَةِ.'
+      },
+      {
+        section: '2. Mufradat (#7)',
+        cat: 'sekolah',
+        icon: '🕌',
+        arabic: 'أُصَلِّي الظُّهْرَ جَمَاعَةً',
+        tr: 'Uṣalliẓ-Ẓuhra jamā‘atan',
+        meaning: 'Shalat Dzuhur berjamaah',
+        example: 'أُصَلِّي الظُّهْرَ جَمَاعَةً فِي مَسْجِدِ الْمَدْرَسَةِ.'
+      },
+      {
+        section: '2. Mufradat (#8)',
+        cat: 'malam',
+        icon: '🏠',
+        arabic: 'أَرْجِعُ مِنَ الْمَدْرَسَةِ',
+        tr: 'Arji‘u minal-madrasati',
+        meaning: 'Pulang dari sekolah',
+        example: 'أَرْجِعُ مِنَ الْمَدْرَسَةِ فِي السَّاعَةِ الثَّانِيَةَ عَشْرَةَ ظُهْرًا.'
+      },
+      {
+        section: '2. Mufradat (#9)',
+        cat: 'malam',
+        icon: '✍️',
+        arabic: 'أَعْمَلُ الْوَاجِبَ الْمَنْزِلِيَّ',
+        tr: 'A‘malul-wājibal-manziliyya',
+        meaning: 'Mengerjakan PR',
+        example: 'أَعْمَلُ الْوَاجِبَ الْمَنْزِلِيَّ فِي غُرْفَةِ الْمُذَاكَرَةِ مَسَاءً.'
+      },
+      {
+        section: '2. Mufradat (#10)',
+        cat: 'malam',
+        icon: '😴',
+        arabic: 'أَنَامُ مُبَكِّرًا فِي اللَّيْلِ',
+        tr: 'Anāmu mubakkiran fil-laili',
+        meaning: 'Tidur lebih awal di malam hari',
+        example: 'أَنَامُ مُبَكِّرًا فِي اللَّيْلِ لِأَسْتَيْقِظَ نَشِيطًا.'
+      },
+      // #12: Istima' Utama
+      {
+        section: '3. Istima\' (Percakapan Hasan & Umar)',
+        arabic: 'السَّلَامُ عَلَيْكُمْ يَا عُمَرُ، مَتَى تَسْتَيْقِظُ مِنَ النَّوْمِ كُلَّ يَوْمٍ؟ وَعَلَيْكُمُ السَّلَامُ، أَسْتَيْقِظُ فِي السَّاعَةِ الرَّابِعَةِ وَالنِّصْفِ صَبَاحًا، ثُمَّ أَتَوَضَّأُ وَأُصَلِّي الصُّبْحَ جَمَاعَةً. وَمَاذَا تَفْعَلُ بَعْدَ صَلَاةِ الصُّبْحِ؟ أَسْتَحِمُّ فِي الْحَمَّامِ وَأَرْتَدِي مَلَابِسَ الْمَدْرَسَةِ، ثُمَّ أَتَنَاوَلُ الْفُطُورَ مَعَ أُسْرَتِي وَأَذْهَبُ إِلَى الْمَدْرَسَةِ فِي السَّاعَةِ السَّادِسَةِ وَالنِّصْفِ.',
+        meaning: 'Dialog Hasan dan Umar tentang bangun pagi pukul 04.30, wudu, shalat Subuh berjamaah, mandi, sarapan bersama keluarga, dan berangkat sekolah pukul 06.30.'
+      },
+      // #13 - #15: Qira'ah 3 Paragraf
+      {
+        section: '4. Qira\'ah (Paragraf 1 - Rutinitas Pagi Ahmad)',
+        arabic: 'أَحْمَدُ طَالِبٌ نَشِيطٌ فِي الْمَدْرَسَةِ الْمُتَوَسِّطَةِ الإِسْلَامِيَّةِ. يَسْتَيْقِظُ أَحْمَدُ مِنَ النَّوْمِ مُبَكِّرًا فِي السَّاعَةِ الرَّابِعَةِ وَالنِّصْفِ صَبَاحًا، ثُمَّ يَتَوَضَّأُ وَيُصَلِّي الصُّبْحَ جَمَاعَةً فِي الْمَسْجِدِ. بَعْدَ الصَّلَاةِ يَسْتَحِمُّ فِي الْحَمَّامِ وَيَتَنَاوَلُ الْفُطُورَ مَعَ أُسْرَتِهِ، ثُمَّ يَذْهَبُ إِلَى الْمَدْرَسَةِ فِي السَّاعَةِ السَّادِسَةِ وَالنِّصْفِ.',
+        meaning: 'Ahmad adalah siswa yang rajin di MTs. Ia bangun pagi pukul 04.30, berwudu, shalat Subuh berjamaah di masjid, mandi, sarapan bersama keluarganya, lalu berangkat ke madrasah pukul 06.30.'
+      },
+      {
+        section: '4. Qira\'ah (Paragraf 2 - Aktivitas Ahmad di Madrasah)',
+        arabic: 'فِي الْمَدْرَسَةِ يَدْخُلُ أَحْمَدُ الْفَصْلَ وَيَدْرُسُ الدُّرُوسَ بِاجْتِهَادٍ. وَفِي وَقْتِ الِاسْتِرَاحَةِ يَقْرَأُ الْكُتُبَ فِي الْمَكْتَبَةِ أَوْ يَذْهَبُ إِلَى الْمَقْصَفِ، ثُمَّ يُصَلِّي الظُّهْرَ جَمَاعَةً مَعَ أَصْدِقَائِهِ فِي مَسْجِدِ الْمَدْرَسَةِ.',
+        meaning: 'Di madrasah Ahmad masuk kelas dan belajar dengan sungguh-sungguh. Pada waktu istirahat ia membaca buku di perpustakaan atau pergi ke kantin, kemudian shalat Dzuhur berjamaah bersama teman-temannya di masjid sekolah.'
+      },
+      {
+        section: '4. Qira\'ah (Paragraf 3 - Aktivitas Sepulang Sekolah)',
+        arabic: 'يَرْجِعُ أَحْمَدُ مِنَ الْمَدْرَسَةِ فِي السَّاعَةِ الثَّانِيَةَ عَشْرَةَ ظُهْرًا، ثُمَّ يَتَنَاوَلُ الْغَدَاءَ وَيَسْتَرِيحُ قَلِيلًا. وَفِي الْمَسَاءِ يَعْمَلُ الْوَاجِبَ الْمَنْزِلِيَّ وَيُذَاكِرُ الدُّرُوسَ، ثُمَّ يَنَامُ مُبَكِّرًا فِي اللَّيْلِ.',
+        meaning: 'Ahmad pulang dari madrasah pada pukul 12.00 siang, kemudian makan siang dan beristirahat sebentar. Pada sore/malam hari ia mengerjakan PR dan mengulang pelajaran, lalu tidur lebih awal di malam hari.'
+      },
+      // #16 - #19: Qawa'id (Jumlah Ismiyyah & Jumlah Fi'liyyah)
+      {
+        section: '5. Qawa\'id (Contoh 1 Jumlah Ismiyyah)',
+        arabic: 'أَحْمَدُ يَذْهَبُ إِلَى الْمَدْرَسَةِ صَبَاحًا',
+        meaning: 'Ahmad pergi ke madrasah pada pagi hari (Diawali Isim: أَحْمَدُ)'
+      },
+      {
+        section: '5. Qawa\'id (Contoh 2 Jumlah Ismiyyah)',
+        arabic: 'الطَّالِبَةُ تَقْرَأُ الْكِتَابَ فِي الْمَكْتَبَةِ',
+        meaning: 'Siswi itu membaca buku di perpustakaan (Diawali Isim: الطَّالِبَةُ)'
+      },
+      {
+        section: '5. Qawa\'id (Contoh 1 Jumlah Fi\'liyyah)',
+        arabic: 'يَذْهَبُ أَحْمَدُ إِلَى الْمَدْرَسَةِ صَبَاحًا',
+        meaning: 'Ahmad pergi ke madrasah pada pagi hari (Diawali Fi\'il: يَذْهَبُ)'
+      },
+      {
+        section: '5. Qawa\'id (Contoh 2 Jumlah Fi\'liyyah)',
+        arabic: 'تَقْرَأُ الطَّالِبَةُ الْكِتَابَ فِي الْمَكْتَبَةِ',
+        meaning: 'Siswi itu membaca buku di perpustakaan (Diawali Fi\'il: تَقْرَأُ)'
+      }
+    ];
+
+    const AUDIO_MAP = RAW_AUDIO_BAB2.map((item, idx) => {
+      const num = idx + 1;
+      const file = `audio${num}.mp3`;
+      const rawPath = `${AUDIO_DIR}/${file}`;
+      return {
+        num,
+        file,
+        rawPath,
+        encodedPath: encodeURI(rawPath),
+        ...item
+      };
+    });
+
+    let activeVocabAudio = null;
+    let isSequenceAborted = false;
+
+    function stopAllBab2Audio() {
+      isSequenceAborted = true;
+      if (!istimaAudioEl.paused) {
+        istimaAudioEl.pause();
+        updateIstimaUI(false);
+      }
+      if (activeVocabAudio) {
+        try {
+          activeVocabAudio.pause();
+          activeVocabAudio.currentTime = 0;
+        } catch (e) {}
+        activeVocabAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      istimaFallbackPlaying = false;
+      document.querySelectorAll('.audio-active').forEach(b => b.classList.remove('audio-active'));
+    }
+
+    function playBab2Audio(num, btnEl = null, onEndedCallback = null, isChained = false) {
+      if (!isChained) isSequenceAborted = false;
+      if (isSequenceAborted) return;
+
+      const entry = AUDIO_MAP.find(a => a.num === num);
+      if (!entry) return;
+
+      if (!istimaAudioEl.paused) {
+        istimaAudioEl.pause();
+        updateIstimaUI(false);
+      }
+      if (activeVocabAudio) {
+        try {
+          activeVocabAudio.pause();
+          activeVocabAudio.currentTime = 0;
+        } catch (e) {}
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      document.querySelectorAll('.audio-active').forEach(b => b.classList.remove('audio-active'));
+      const targetBtn = btnEl || document.getElementById(`audio-btn-${num}`);
+      if (targetBtn) targetBtn.classList.add('audio-active');
+
+      const clearBtn = () => {
+        if (targetBtn) targetBtn.classList.remove('audio-active');
+      };
+
+      const audio = new Audio(entry.encodedPath);
+      activeVocabAudio = audio;
+
+      let fallbackUsed = false;
+      const runFallback = () => {
+        if (fallbackUsed || isSequenceAborted) return;
+        fallbackUsed = true;
+        showToast(`Fallback suara Arab (#${num}: ${entry.file} belum tersedia di '${AUDIO_DIR}/')`, 'fallback');
+        if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(entry.arabic);
+          u.lang = 'ar-SA';
+          u.rate = 0.88;
+          const arVoice = window.speechSynthesis.getVoices().find(v => v.lang.toLowerCase().includes('ar'));
+          if (arVoice) u.voice = arVoice;
+          u.onend = () => {
+            clearBtn();
+            if (!isSequenceAborted && typeof onEndedCallback === 'function') onEndedCallback();
+          };
+          u.onerror = () => {
+            clearBtn();
+            if (!isSequenceAborted && typeof onEndedCallback === 'function') onEndedCallback();
+          };
+          window.speechSynthesis.speak(u);
+        } else {
+          setTimeout(() => {
+            clearBtn();
+            if (!isSequenceAborted && typeof onEndedCallback === 'function') onEndedCallback();
+          }, 900);
+        }
+      };
+
+      audio.onended = () => {
+        clearBtn();
+        if (!isSequenceAborted && typeof onEndedCallback === 'function') onEndedCallback();
+      };
+      audio.onerror = runFallback;
+
+      const p = audio.play();
+      if (p !== undefined) {
+        p.then(() => showToast(`Memutar #${num}: ${entry.rawPath}`, 'mp3')).catch(runFallback);
+      }
+    }
+
+    function playAudioRange(startNum, endNum) {
+      isSequenceAborted = false;
+      let current = startNum;
+      const step = () => {
+        if (isSequenceAborted || current > endNum) return;
+        const n = current++;
+        playBab2Audio(n, null, () => {
+          if (!isSequenceAborted && current <= endNum) {
+            setTimeout(step, 300);
+          }
+        }, true);
+      };
+      step();
+    }
+
+    // Pemutar Khusus Istima' (#12 -> audio materi 2/audio12.mp3)
+    const istimaAudioEl = new Audio(encodeURI(`${AUDIO_DIR}/audio12.mp3`));
+    let istimaFallbackPlaying = false;
+
+    istimaAudioEl.addEventListener('timeupdate', () => {
+      if (istimaAudioEl.duration) {
+        const pct = Math.min(100, (istimaAudioEl.currentTime / istimaAudioEl.duration) * 100);
+        document.getElementById('istima-audio-bar').style.width = `${pct}%`;
+        const mins = String(Math.floor(istimaAudioEl.currentTime / 60)).padStart(2, '0');
+        const secs = String(Math.floor(istimaAudioEl.currentTime % 60)).padStart(2, '0');
+        document.getElementById('istima-time-cur').textContent = `${mins}:${secs}`;
+      }
+    });
+
+    istimaAudioEl.addEventListener('ended', () => {
+      updateIstimaUI(false);
+      document.getElementById('istima-audio-bar').style.width = '100%';
+    });
+
+    function updateIstimaUI(isPlaying) {
+      const icon = document.getElementById('icon-istima-play');
+      const text = document.getElementById('text-istima-play');
+      const eq = document.getElementById('istima-eq');
+      const status = document.getElementById('istima-status-label');
+
+      if (isPlaying) {
+        icon.className = 'fa-solid fa-pause';
+        text.textContent = 'Jeda Audio';
+        eq.classList.add('eq-playing');
+        status.textContent = 'Sedang memutar percakapan Istima\' (#12)...';
+      } else {
+        icon.className = 'fa-solid fa-play';
+        text.textContent = 'Putar Audio';
+        eq.classList.remove('eq-playing');
+        status.textContent = 'Dijeda / Siap diputar kembali';
+      }
+    }
+
+    function toggleIstimaAudio() {
+      if (activeVocabAudio) {
+        try { activeVocabAudio.pause(); } catch (e) {}
+      }
+      document.querySelectorAll('.audio-active').forEach(b => b.classList.remove('audio-active'));
+
+      if ('speechSynthesis' in window && istimaFallbackPlaying) {
+        window.speechSynthesis.cancel();
+        istimaFallbackPlaying = false;
+        updateIstimaUI(false);
+        return;
+      }
+
+      if (!istimaAudioEl.paused) {
+        istimaAudioEl.pause();
+        updateIstimaUI(false);
+        return;
+      }
+
+      const p = istimaAudioEl.play();
+      if (p !== undefined) {
+        p.then(() => {
+          updateIstimaUI(true);
+          showToast(`Memutar #12: ${AUDIO_DIR}/audio12.mp3`, 'mp3');
+        }).catch(() => {
+          showToast(`Fallback suara Arab (#12: audio12.mp3 belum tersedia di '${AUDIO_DIR}/')`, 'fallback');
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const entry = AUDIO_MAP.find(a => a.num === 12);
+            const u = new SpeechSynthesisUtterance(entry.arabic);
+            u.lang = 'ar-SA';
+            u.rate = 0.86;
+            const arVoice = window.speechSynthesis.getVoices().find(v => v.lang.toLowerCase().includes('ar'));
+            if (arVoice) u.voice = arVoice;
+            istimaFallbackPlaying = true;
+            updateIstimaUI(true);
+            u.onend = () => {
+              istimaFallbackPlaying = false;
+              updateIstimaUI(false);
+            };
+            u.onerror = () => {
+              istimaFallbackPlaying = false;
+              updateIstimaUI(false);
+            };
+            window.speechSynthesis.speak(u);
+          }
+        });
+      }
+    }
+
+    function restartIstimaAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        istimaFallbackPlaying = false;
+      }
+      istimaAudioEl.currentTime = 0;
+      document.getElementById('istima-audio-bar').style.width = '0%';
+      document.getElementById('istima-time-cur').textContent = '00:00';
+      toggleIstimaAudio();
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // =========================================================================
+    // 2. DATA MUFRADAT (#2-#11), ISTIMA' (#12), QIRA'AH (#13-#15) & QAWA'ID (#16-#19)
+    // =========================================================================
+    const MUFRADAT_BAB2 = AUDIO_MAP.filter(a => a.num >= 2 && a.num <= 11);
+
+    const ISTIMA_QUESTIONS = [
+      {
+        id: 'ist_1',
+        q: '1. مَتَى يَسْتَيْقِظُ عُمَرُ مِنَ النَّوْمِ كُلَّ يَوْمٍ؟ (Kapan Umar bangun tidur setiap hari?)',
+        opts: ['Pukul 04.30 pagi (الرَّابِعَةِ وَالنِّصْفِ)', 'Pukul 05.30 pagi', 'Pukul 06.30 pagi', 'Pukul 07.00 pagi'],
+        ans: 0,
+        exp: 'Dalam percakapan (#12), Umar mengatakan: أَسْتَيْقِظُ فِي السَّاعَةِ الرَّابِعَةِ وَالنِّصْفِ صَبَاحًا (pukul 04.30 pagi).'
+      },
+      {
+        id: 'ist_2',
+        q: '2. مَاذَا يَفْعَلُ عُمَرُ بَعْدَ أَنْ يَتَوَضَّأَ؟ (Apa yang dilakukan Umar setelah berwudu?)',
+        opts: ['Menonton televisi', 'Salat Subuh berjamaah (يُصَلِّي الصُّبْحَ جَمَاعَةً)', 'Tidur kembali', 'Pulang sekolah'],
+        ans: 1,
+        exp: 'Setelah berwudu, Umar melaksanakan salat Subuh berjamaah.'
+      },
+      {
+        id: 'ist_3',
+        q: '3. مَعَ مَنْ يَتَنَاوَلُ عُمَرُ الْفُطُورَ؟ (Bersama siapa Umar sarapan pagi?)',
+        opts: ['مَعَ أُسْرَتِهِ (Bersama keluarganya)', 'مَعَ الْمُدَرِّسِ (Bersama guru)', 'وَحْدَهُ (Sendirian)', 'فِي الْمَقْصَفِ (Di kantin)'],
+        ans: 0,
+        exp: 'Umar sarapan pagi bersama keluarganya (مَعَ أُسْرَتِهِ).'
+      },
+      {
+        id: 'ist_4',
+        q: '4. فِي أَيِّ سَاعَةٍ يَذْهَبُ عُمَرُ إِلَى الْمَدْرَسَةِ؟ (Pukul berapa Umar pergi ke madrasah?)',
+        opts: ['05.00 pagi', '06.00 pagi', '06.30 pagi (السَّادِسَةِ وَالنِّصْفِ)', '07.30 pagi'],
+        ans: 2,
+        exp: 'Umar pergi ke madrasah pada pukul 06.30 pagi.'
+      }
+    ];
+
+    const QIRAAH_PARAGRAPHS = AUDIO_MAP.filter(a => a.num >= 13 && a.num <= 15);
+
+    const QIRAAH_QUESTIONS = [
+      {
+        id: 'qir_1',
+        q: '1. أَيْنَ يَدْرُسُ أَحْمَدُ؟ (Di mana Ahmad bersekolah?)',
+        opts: ['فِي الْمَدْرَسَةِ الِابْتِدَائِيَّةِ (Di MI)', 'فِي الْمَدْرَسَةِ الْمُتَوَسِّطَةِ الإِسْلَامِيَّةِ (Di MTs)', 'فِي الْمَدْرَسَةِ الثَّانَوِيَّةِ (Di MA)', 'فِي الْجَامِعَةِ (Di Universitas)'],
+        ans: 1,
+        exp: 'Kalimat pertama teks Qira’ah (#13) menyebutkan: أَحْمَدُ طَالِبٌ نَشِيطٌ فِي الْمَدْرَسَةِ الْمُتَوَسِّطَةِ الإِسْلَامِيَّةِ (MTs).'
+      },
+      {
+        id: 'qir_2',
+        q: '2. مَاذَا يَفْعَلُ أَحْمَدُ فِي وَقْتِ الِاسْتِرَاحَةِ؟ (Apa yang dilakukan Ahmad pada waktu istirahat?)',
+        opts: ['يَنَامُ فِي الْفَصْلِ (Tidur di kelas)', 'يَرْجِعُ إِلَى الْبَيْتِ (Pulang ke rumah)', 'يَقْرَأُ الْكُتُبَ فِي الْمَكْتَبَةِ أَوْ يَذْهَبُ إِلَى الْمَقْصَفِ (Membaca buku di perpustakaan atau ke kantin)', 'يَلْعَبُ كُرَةَ الْقَدَمِ (Bermain sepak bola)'],
+        ans: 2,
+        exp: 'Pada paragraf ke-2 (#14) dijelaskan bahwa saat istirahat Ahmad membaca buku di perpustakaan atau pergi ke kantin.'
+      },
+      {
+        id: 'qir_3',
+        q: '3. مَتَى يَرْجِعُ أَحْمَدُ مِنَ الْمَدْرَسَةِ؟ (Kapan Ahmad pulang dari madrasah?)',
+        opts: ['فِي السَّاعَةِ الْعَاشِرَةِ صَبَاحًا (Pukul 10.00 pagi)', 'فِي السَّاعَةِ الثَّانِيَةَ عَشْرَةَ ظُهْرًا (Pukul 12.00 siang)', 'فِي السَّاعَةِ الثَّالِثَةِ مَسَاءً (Pukul 03.00 sore)', 'فِي السَّاعَةِ السَّابِعَةِ لَيْلًا (Pukul 07.00 malam)'],
+        ans: 1,
+        exp: 'Paragraf ke-3 (#15) menyebutkan: يَرْجِعُ أَحْمَدُ مِنَ الْمَدْرَسَةِ فِي السَّاعَةِ الثَّانِيَةَ عَشْرَةَ ظُهْرًا (pukul 12.00 siang).'
+      },
+      {
+        id: 'qir_4',
+        q: '4. مَاذَا يَفْعَلُ أَحْمَدُ فِي الْمَسَاءِ قَبْلَ أَنْ يَنَامَ؟ (Apa yang dilakukan Ahmad pada sore/malam hari sebelum tidur?)',
+        opts: ['يَعْمَلُ الْوَاجِبَ الْمَنْزِلِيَّ وَيُذَاكِرُ الدُّرُوسَ (Mengerjakan PR dan mengulang pelajaran)', 'يَذْهَبُ إِلَى السُّوقِ (Pergi ke pasar)', 'يَسْتَحِمُّ فِي الْحَمَّامِ (Mandi di kamar mandi)', 'يَتَنَاوَلُ الْفُطُورَ (Sarapan pagi)'],
+        ans: 0,
+        exp: 'Pada malam hari Ahmad mengerjakan PR (يَعْمَلُ الْوَاجِبَ الْمَنْزِلِيَّ) dan mengulang pelajaran (يُذَاكِرُ الدُّرُوسَ).'
+      }
+    ];
+
+    const QAWAID_DRILLS = [
+      { sentence: 'أَحْمَدُ يَقْرَأُ الْقُرْآنَ بَعْدَ الصُّبْحِ', meaning: 'Ahmad membaca Al-Qur’an setelah Subuh', type: 'ismiyyah', reason: 'Diawali Isim (nama orang: أَحْمَدُ).' },
+      { sentence: 'يَسْتَيْقِظُ الطَّالِبُ مِنَ النَّوْمِ مُبَكِّرًا', meaning: 'Siswa itu bangun tidur lebih awal', type: 'filiyyah', reason: 'Diawali Fi’il Mudhari’ (kata kerja: يَسْتَيْقِظُ).' },
+      { sentence: 'فَاطِمَةُ تَكْتُبُ الْوَاجِبَ الْمَنْزِلِيَّ', meaning: 'Fatimah menulis pekerjaan rumah (PR)', type: 'ismiyyah', reason: 'Diawali Isim (nama orang: فَاطِمَةُ).' },
+      { sentence: 'تَذْهَبُ الأُسْرَةُ إِلَى الْمَسْجِدِ جَمَاعَةً', meaning: 'Keluarga itu pergi ke masjid berjamaah', type: 'filiyyah', reason: 'Diawali Fi’il Mudhari’ (kata kerja: تَذْهَبُ).' },
+      { sentence: 'الْمُدَرِّسُ يَشْرَحُ الدَّرْسَ فِي الْفَصْلِ', meaning: 'Guru itu menjelaskan pelajaran di kelas', type: 'ismiyyah', reason: 'Diawali Isim (الْمُدَرِّسُ).' },
+      { sentence: 'نَتَنَاوَلُ الْفُطُورَ فِي السَّاعَةِ السَّادِسَةِ', meaning: 'Kami sarapan pagi pada pukul enam', type: 'filiyyah', reason: 'Diawali Fi’il Mudhari’ (kata kerja: نَتَنَاوَلُ).' }
+    ];
+
+    // =========================================================================
+    // 3. STATE GAMIFIKASI & SINKRONISASI LOCALSTORAGE
+    // =========================================================================
+    function loadBab2State() {
+      let state = {
+        xp: 0,
+        points: 0,
+        completedSections: [],
+        quizSolvedIds: [],
+        gameScores: { 1: 0, 2: 0, 3: 0 },
+        evalSubmitted: false,
+        evalScore: 0,
+        evalCorrect: 0,
+        evalWrong: 0
+      };
+
+      try {
+        const savedB2 = JSON.parse(localStorage.getItem('arabi_play_bab2_v1') || 'null');
+        if (savedB2) {
+          state = {
+            ...state,
+            ...savedB2,
+            gameScores: { ...state.gameScores, ...(savedB2.gameScores || {}) }
+          };
+        }
+        const mainState = JSON.parse(localStorage.getItem('arabiPlay_state') || 'null');
+        if (mainState) {
+          if (Number(mainState.xp || 0) > state.xp) state.xp = Number(mainState.xp);
+          if (Number(mainState.points || 0) > state.points) state.points = Number(mainState.points);
+        }
+      } catch (e) {}
+
+      return state;
+    }
+
+    let appState = loadBab2State();
+
+    function calculateBab2Progress() {
+      const secPart = (appState.completedSections.length / 4) * 40;
+      const quizPart = (Math.min(14, appState.quizSolvedIds.length) / 14) * 20;
+      const gamesDone = Object.values(appState.gameScores).filter(v => v > 0).length;
+      const gamePart = (gamesDone / 3) * 20;
+      const evalPart = appState.evalSubmitted ? 20 : 0;
+      return Math.min(100, Math.round(secPart + quizPart + gamePart + evalPart));
+    }
+
+    function persistBab2State() {
+      const progress = calculateBab2Progress();
+      const payload = {
+        ...appState,
+        progress
+      };
+
+      try {
+        localStorage.setItem('arabi_play_bab2_v1', JSON.stringify(payload));
+        localStorage.setItem('arabiPlay_xp', String(appState.xp));
+        localStorage.setItem('arabiPlay_points', String(appState.points));
+
+        const mainState = JSON.parse(localStorage.getItem('arabiPlay_state') || '{}');
+        mainState.xp = Math.max(Number(mainState.xp || 0), appState.xp);
+        mainState.points = Math.max(Number(mainState.points || 0), appState.points);
+        mainState.chapters = { ...(mainState.chapters || {}), 2: progress };
+        localStorage.setItem('arabiPlay_state', JSON.stringify(mainState));
+        localStorage.setItem('arabi_play_profile_v1', JSON.stringify({
+          xp: mainState.xp,
+          points: mainState.points,
+          chapters: mainState.chapters
+        }));
+      } catch (e) {}
+
+      updateHeaderAndResults();
+    }
+
+    function addGamificationReward(xpAmt, pointAmt) {
+      appState.xp += xpAmt;
+      appState.points += pointAmt;
+      persistBab2State();
+    }
+
+    function completeSection(secId, xpReward) {
+      if (!appState.completedSections.includes(secId)) {
+        appState.completedSections.push(secId);
+        addGamificationReward(xpReward, xpReward * 2);
+        showToast(`Bagian selesai! +${xpReward} XP & +${xpReward * 2} Poin`, 'success');
+      } else {
+        showToast('Bagian ini sudah ditandai selesai.', 'info');
+      }
+    }
+
+    // =========================================================================
+    // 4. RENDER MUFRADAT (#2-#11), ISTIMA', QIRA'AH (#13-#15) & QAWA'ID
+    // =========================================================================
+    function renderMufradat(cat = 'all') {
+      const grid = document.getElementById('mufradat-grid');
+      const filtered = MUFRADAT_BAB2.filter(m => cat === 'all' || m.cat === cat);
+
+      grid.innerHTML = filtered.map(m => `
+        <div onclick="toggleMufradatCard(this)" class="bg-navy-950/85 hover:bg-navy-900 rounded-2xl p-4 border border-white/10 hover:border-amber-400/40 transition cursor-pointer flex flex-col justify-between gap-2.5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-2xl shrink-0">
+                ${m.icon}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-1.5 py-0.5 rounded bg-sky-400/15 text-sky-300 font-mono text-[10px] font-bold">#${m.num}</span>
+                  <span class="text-[10px] text-slate-400 font-mono">${m.file}</span>
+                </div>
+                <p class="arabic-text text-xl sm:text-2xl font-bold text-white leading-snug mt-0.5">${m.arabic}</p>
+                <p class="text-[11px] italic text-amber-300 font-semibold">${m.tr}</p>
+                <p class="text-xs text-slate-300 mt-0.5">${m.meaning}</p>
+              </div>
+            </div>
+
+            <button id="audio-btn-${m.num}" onclick="event.stopPropagation(); playBab2Audio(${m.num}, this)" class="relative px-2.5 py-2 rounded-2xl bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-400/35 flex flex-col items-center justify-center gap-0.5 shrink-0 cursor-pointer" title="Putar ${m.rawPath}">
+              <i class="fa-solid fa-volume-high text-xs"></i>
+              <span class="text-[9px] font-extrabold">#${m.num}</span>
+            </button>
+          </div>
+
+          <div class="muf-ex hidden pt-2 border-t border-white/10 text-xs">
+            <span class="text-[10px] font-bold text-sky-300">Contoh Kalimat:</span>
+            <p class="arabic-text text-base text-amber-200 font-bold">${m.example}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleMufradatCard(card) {
+      const ex = card.querySelector('.muf-ex');
+      if (ex) ex.classList.toggle('hidden');
+    }
+
+    function filterMufradat(cat, btn) {
+      document.querySelectorAll('.muf-cat-btn').forEach(b => {
+        b.className = 'muf-cat-btn px-3.5 py-1.5 rounded-xl bg-white/10 text-slate-300 text-xs font-bold cursor-pointer';
+      });
+      btn.className = 'muf-cat-btn px-3.5 py-1.5 rounded-xl bg-amber-400 text-navy-950 text-xs font-extrabold cursor-pointer';
+      renderMufradat(cat);
+    }
+
+    function toggleIstimaTranscript() {
+      const box = document.getElementById('istima-transcript-box');
+      const btn = document.getElementById('btn-toggle-transcript');
+      const isHidden = box.classList.toggle('hidden');
+      btn.innerHTML = isHidden
+        ? '<i class="fa-solid fa-eye"></i><span>Lihat Transkrip &amp; Terjemahan</span>'
+        : '<i class="fa-solid fa-eye-slash"></i><span>Sembunyikan Transkrip &amp; Terjemahan</span>';
+    }
+
+    function renderIstimaQuiz() {
+      document.getElementById('istima-quiz-container').innerHTML = ISTIMA_QUESTIONS.map(q => `
+        <div class="bg-navy-950/80 rounded-2xl p-4 border border-white/10 space-y-2.5">
+          <p class="text-xs sm:text-sm font-bold text-white">${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((opt, idx) => `
+              <button onclick="checkListeningReadingQ('istima', '${q.id}', ${idx}, ${q.ans}, this)" class="opt-${q.id} text-left px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-white/10 text-xs text-slate-200 cursor-pointer">
+                <span class="font-bold text-amber-400 mr-1">${String.fromCharCode(65 + idx)}.</span> <span class="arabic-text">${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <p id="fb-${q.id}" class="hidden text-xs p-2.5 rounded-xl"></p>
+        </div>
+      `).join('');
+    }
+
+    let showQiraahTrans = true;
+    function renderQiraahSection() {
+      document.getElementById('qiraah-passage-list').innerHTML = QIRAAH_PARAGRAPHS.map((p, i) => `
+        <div class="bg-navy-950/80 rounded-2xl p-4 border border-white/10 flex items-start justify-between gap-3">
+          <div class="space-y-1.5 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[10px] font-extrabold text-amber-400">Paragraf ${i + 1}</span>
+              <span class="text-[10px] font-mono text-sky-300">#${p.num} • ${p.file}</span>
+              <button onclick="toggleSingleQiraahMeaning(${i})" class="text-[11px] text-slate-400 hover:text-amber-300 font-semibold cursor-pointer">
+                [Toggle Arti]
+              </button>
+            </div>
+            <p class="arabic-text text-lg sm:text-2xl font-bold text-white leading-relaxed">${p.arabic}</p>
+            <p id="qir-p-${i}" class="qir-meaning text-xs text-slate-300 leading-relaxed ${showQiraahTrans ? '' : 'hidden'}">${p.meaning}</p>
+          </div>
+          <button id="audio-btn-${p.num}" onclick="playBab2Audio(${p.num}, this)" class="relative px-2.5 py-2 rounded-2xl bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-400/35 flex flex-col items-center justify-center shrink-0 mt-1 cursor-pointer" title="Putar ${p.rawPath}">
+            <i class="fa-solid fa-volume-high text-xs"></i>
+            <span class="text-[9px] font-extrabold">#${p.num}</span>
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('qiraah-quiz-container').innerHTML = QIRAAH_QUESTIONS.map(q => `
+        <div class="bg-navy-900/90 rounded-2xl p-4 border border-white/10 space-y-2.5">
+          <p class="text-xs sm:text-sm font-bold text-white">${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((opt, idx) => `
+              <button onclick="checkListeningReadingQ('qiraah', '${q.id}', ${idx}, ${q.ans}, this)" class="opt-${q.id} text-left px-3 py-2 rounded-xl bg-navy-950 hover:bg-navy-800 border border-white/10 text-xs text-slate-200 cursor-pointer">
+                <span class="font-bold text-amber-400 mr-1">${String.fromCharCode(65 + idx)}.</span> <span class="arabic-text">${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <p id="fb-${q.id}" class="hidden text-xs p-2.5 rounded-xl"></p>
+        </div>
+      `).join('');
+    }
+
+    function toggleSingleQiraahMeaning(idx) {
+      const el = document.getElementById(`qir-p-${idx}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function toggleAllQiraahMeaning() {
+      showQiraahTrans = !showQiraahTrans;
+      document.querySelectorAll('.qir-meaning').forEach(el => el.classList.toggle('hidden', !showQiraahTrans));
+      document.getElementById('btn-qiraah-meaning').innerHTML = showQiraahTrans
+        ? '<i class="fa-solid fa-eye mr-1"></i> Sembunyikan Terjemahan'
+        : '<i class="fa-solid fa-eye-slash mr-1"></i> Tampilkan Terjemahan';
+    }
+
+    function checkListeningReadingQ(kind, qId, chosen, correct, btn) {
+      const bank = kind === 'istima' ? ISTIMA_QUESTIONS : QIRAAH_QUESTIONS;
+      const item = bank.find(x => x.id === qId);
+      const fb = document.getElementById(`fb-${qId}`);
+      fb.classList.remove('hidden');
+
+      document.querySelectorAll(`.opt-${qId}`).forEach(b => {
+        b.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'border-rose-400', 'bg-rose-500/20');
+      });
+
+      if (chosen === correct) {
+        btn.classList.add('border-emerald-400', 'bg-emerald-500/20');
+        fb.className = 'text-xs p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200';
+        fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> <strong>Benar!</strong> ${item ? item.exp : ''}`;
+        if (!appState.quizSolvedIds.includes(qId)) {
+          appState.quizSolvedIds.push(qId);
+          addGamificationReward(8, 15);
+        }
+      } else {
+        btn.classList.add('border-rose-400', 'bg-rose-500/20');
+        fb.className = 'text-xs p-2.5 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200';
+        fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Kurang tepat.</strong> ${item ? item.exp : ''}`;
+      }
+    }
+
+    function renderQawaidDrills() {
+      document.getElementById('qawaid-drill-grid').innerHTML = QAWAID_DRILLS.map((d, idx) => `
+        <div class="p-3.5 rounded-2xl bg-navy-900 border border-white/10 space-y-2.5">
+          <div>
+            <span class="text-[10px] font-bold text-slate-400">Kalimat ${idx + 1}</span>
+            <p class="arabic-text text-lg sm:text-xl font-bold text-white">${d.sentence}</p>
+            <p class="text-[11px] text-slate-400">${d.meaning}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="checkQawaidDrill(${idx}, 'ismiyyah', this)" class="qdrill-${idx} py-2 px-2.5 rounded-xl bg-navy-950 hover:bg-amber-500/20 border border-white/10 text-xs font-bold text-amber-300 cursor-pointer">
+              الجُمْلَةُ الاسْمِيَّةُ
+            </button>
+            <button onclick="checkQawaidDrill(${idx}, 'filiyyah', this)" class="qdrill-${idx} py-2 px-2.5 rounded-xl bg-navy-950 hover:bg-sky-400/20 border border-white/10 text-xs font-bold text-sky-300 cursor-pointer">
+              الجُمْلَةُ الْفِعْلِيَّةُ
+            </button>
+          </div>
+          <p id="qdrill-fb-${idx}" class="hidden text-[11px] p-2 rounded-xl"></p>
+        </div>
+      `).join('');
+    }
+
+    function checkQawaidDrill(idx, chosenType, btn) {
+      const drill = QAWAID_DRILLS[idx];
+      const fb = document.getElementById(`qdrill-fb-${idx}`);
+      fb.classList.remove('hidden');
+
+      document.querySelectorAll(`.qdrill-${idx}`).forEach(b => {
+        b.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'border-rose-400', 'bg-rose-500/20');
+      });
+
+      if (chosenType === drill.type) {
+        btn.classList.add('border-emerald-400', 'bg-emerald-500/20');
+        fb.className = 'text-[11px] p-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200';
+        fb.textContent = `Tepat! ${drill.reason}`;
+        const qKey = `qaw_${idx}`;
+        if (!appState.quizSolvedIds.includes(qKey)) {
+          appState.quizSolvedIds.push(qKey);
+          addGamificationReward(8, 15);
+        }
+      } else {
+        btn.classList.add('border-rose-400', 'bg-rose-500/20');
+        fb.className = 'text-[11px] p-2 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200';
+        fb.textContent = `Belum tepat. ${drill.reason}`;
+      }
+    }
+
+    // =========================================================================
+    // 5. 3 MINI GAME INTERAKTIF
+    // =========================================================================
+    function selectMiniGame(gNum) {
+      for (let i = 1; i <= 3; i++) {
+        const b = document.getElementById(`gbtn-${i}`);
+        b.className = i === gNum
+          ? 'g-tab-btn p-4 rounded-2xl bg-amber-400 text-navy-950 font-extrabold text-left transition cursor-pointer shadow-lg shadow-amber-500/20'
+          : 'g-tab-btn p-4 rounded-2xl bg-navy-900 text-white border border-white/10 font-bold text-left transition cursor-pointer';
+      }
+      if (gNum === 1) startGame1TebakAktivitas();
+      if (gNum === 2) startGame2SusunRutinitas();
+      if (gNum === 3) startGame3TantanganKalimat();
+    }
+
+    // Mini Game 1: Tebak Aktivitas
+    let mg1 = { round: 1, score: 0 };
+    function startGame1TebakAktivitas() {
+      mg1 = { round: 1, score: 0 };
+      renderGame1TebakAktivitas();
+    }
+
+    function renderGame1TebakAktivitas() {
+      const stage = document.getElementById('minigame-stage');
+      if (mg1.round > 5) {
+        appState.gameScores[1] = Math.max(appState.gameScores[1], mg1.score);
+        addGamificationReward(25, mg1.score);
+        stage.innerHTML = `
+          <div class="text-center py-6 space-y-3">
+            <div class="text-5xl">🎯🏆</div>
+            <h4 class="text-xl font-extrabold text-white">Game 1: Tebak Aktivitas Selesai!</h4>
+            <p class="text-sm text-slate-300">Skor Akhir: <strong class="text-amber-400 text-lg">${mg1.score} / 100</strong> (+25 XP)</p>
+            <button onclick="startGame1TebakAktivitas()" class="px-5 py-2.5 rounded-xl bg-amber-400 text-navy-950 font-extrabold text-xs cursor-pointer">Main Lagi</button>
+          </div>
+        `;
+        return;
+      }
+
+      const pool = MUFRADAT_BAB2;
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      const opts = [target, ...pool.filter(x => x.arabic !== target.arabic).sort(() => 0.5 - Math.random()).slice(0, 3)].sort(() => 0.5 - Math.random());
+
+      stage.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div>
+              <h4 class="text-base sm:text-lg font-extrabold text-white">Game 1: Tebak Aktivitas</h4>
+              <p class="text-xs text-slate-400">Petunjuk: Pilih ungkapan kosakata Bahasa Arab berharakat yang sesuai dengan ilustrasi!</p>
+            </div>
+            <span class="text-xs font-extrabold text-amber-400">Ronde ${mg1.round}/5 • Skor: ${mg1.score}</span>
+          </div>
+
+          <div class="bg-navy-950/90 rounded-2xl p-5 border border-sky-400/25 text-center max-w-md mx-auto">
+            <div class="text-5xl mb-2">${target.icon}</div>
+            <p class="text-sm font-extrabold text-white">${target.meaning}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${opts.map(o => `
+              <button onclick="submitMG1('${o.arabic}', '${target.arabic}', ${target.num})" class="p-3.5 rounded-2xl bg-navy-950/80 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400 text-center transition cursor-pointer">
+                <span class="arabic-text text-xl font-bold text-white">${o.arabic}</span>
+              </button>
+            `).join('')}
+          </div>
+          <p id="mg1-fb" class="text-center text-xs font-bold"></p>
+        </div>
+      `;
+    }
+
+    function submitMG1(chosen, correct, audioNum) {
+      const fb = document.getElementById('mg1-fb');
+      if (chosen === correct) {
+        mg1.score += 20;
+        playBab2Audio(audioNum);
+        fb.className = 'text-center text-xs font-bold text-emerald-400';
+        fb.textContent = 'Tepat Sekali! +20 Poin';
+      } else {
+        fb.className = 'text-center text-xs font-bold text-rose-400';
+        fb.textContent = `Kurang tepat! Jawaban benar: ${correct}`;
+      }
+      mg1.round++;
+      setTimeout(renderGame1TebakAktivitas, 950);
+    }
+
+    // Mini Game 2: Susun Rutinitas (5 Langkah)
+    const ROUTINE_STEPS = [
+      { order: 1, num: 2, arabic: 'أَسْتَيْقِظُ مِنَ النَّوْمِ فِي الرَّابِعَةِ وَالنِّصْفِ', indo: '1. Bangun tidur pukul 04.30 pagi' },
+      { order: 2, num: 4, arabic: 'أَتَنَاوَلُ الْفُطُورَ مَعَ أُسْرَتِي', indo: '2. Sarapan pagi bersama keluarga' },
+      { order: 3, num: 5, arabic: 'أَذْهَبُ إِلَى الْمَدْرَسَةِ صَبَاحًا', indo: '3. Berangkat ke madrasah pagi hari' },
+      { order: 4, num: 9, arabic: 'أَرْجِعُ مِنَ الْمَدْرَسَةِ ظُهْرًا', indo: '4. Pulang dari madrasah siang hari' },
+      { order: 5, num: 11, arabic: 'أَنَامُ مُبَكِّرًا فِي اللَّيْلِ', indo: '5. Tidur lebih awal di malam hari' }
+    ];
+    let mg2Pool = [];
+    let mg2Selected = [];
+
+    function startGame2SusunRutinitas() {
+      mg2Pool = [...ROUTINE_STEPS].sort(() => 0.5 - Math.random());
+      mg2Selected = [];
+      renderGame2SusunRutinitas();
+    }
+
+    function renderGame2SusunRutinitas() {
+      const stage = document.getElementById('minigame-stage');
+      stage.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div>
+              <h4 class="text-base sm:text-lg font-extrabold text-white">Game 2: Susun Rutinitas Sehari-hari (Pagi ke Malam)</h4>
+              <p class="text-xs text-slate-400">Petunjuk: Klik aktivitas di bawah secara berurutan mulai dari bangun pagi hingga tidur malam!</p>
+            </div>
+            <button onclick="startGame2SusunRutinitas()" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold text-slate-200 cursor-pointer">Acak Ulang</button>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-xs font-bold text-sky-300">Urutan Pilihanmu (${mg2Selected.length}/5):</p>
+            <div class="min-h-[60px] p-3 rounded-2xl bg-navy-950 border border-dashed border-sky-400/35 space-y-2">
+              ${mg2Selected.length === 0 ? '<p class="text-xs text-slate-500">Belum ada aktivitas dipilih...</p>' :
+                mg2Selected.map((s, idx) => `
+                  <div class="p-2.5 rounded-xl bg-navy-900 border border-white/10 flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-amber-400">Langkah ${idx + 1}</span>
+                    <span class="arabic-text text-base sm:text-lg font-bold text-white">${s.arabic}</span>
+                  </div>
+                `).join('')
+              }
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2">
+            ${mg2Pool.map(s => {
+              const picked = mg2Selected.some(x => x.order === s.order);
+              return `
+                <button ${picked ? 'disabled' : ''} onclick="pickMG2Step(${s.order})" class="p-3 rounded-2xl border text-right flex items-center justify-between gap-3 transition cursor-pointer ${
+                  picked ? 'opacity-40 bg-navy-950 border-white/5' : 'bg-navy-950/90 hover:bg-sky-400/15 border-white/10 hover:border-sky-400'
+                }">
+                  <span class="text-xs text-slate-400 font-semibold text-left">${s.indo.replace(/^\d+\.\s*/, '')}</span>
+                  <span class="arabic-text text-lg font-bold text-white">${s.arabic}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${mg2Selected.length === 5 ? `
+            <div class="text-center pt-2">
+              <button onclick="verifyMG2Order()" class="px-5 py-2.5 rounded-xl bg-emerald-400 text-navy-950 font-extrabold text-xs cursor-pointer">Periksa Urutan Rutinitas</button>
+            </div>
+          ` : ''}
+          <p id="mg2-fb" class="text-center text-xs font-bold"></p>
+        </div>
+      `;
+    }
+
+    function pickMG2Step(orderId) {
+      const item = ROUTINE_STEPS.find(x => x.order === orderId);
+      if (item && !mg2Selected.some(x => x.order === orderId)) {
+        mg2Selected.push(item);
+        playBab2Audio(item.num);
+        renderGame2SusunRutinitas();
+      }
+    }
+
+    function verifyMG2Order() {
+      const isCorrect = mg2Selected.every((item, idx) => item.order === idx + 1);
+      const fb = document.getElementById('mg2-fb');
+      if (isCorrect) {
+        appState.gameScores[2] = Math.max(appState.gameScores[2], 100);
+        addGamificationReward(25, 100);
+        fb.className = 'text-center text-xs font-bold text-emerald-400';
+        fb.textContent = 'Mumtaz! Urutan kegiatan dari pagi sampai malam 100% benar (+100 Poin & +25 XP)!';
+      } else {
+        fb.className = 'text-center text-xs font-bold text-rose-400';
+        fb.textContent = 'Urutan masih tertukar! Klik "Acak Ulang" dan urutkan dari bangun pagi (04.30) sampai tidur malam.';
+      }
+    }
+
+    // Mini Game 3: Tantangan Kalimat (Susun Kata + Tentukan Jenis Jumlah)
+    const MG3_CHALLENGES = [
+      {
+        audioNum: 16,
+        words: ['أَحْمَدُ', 'يَذْهَبُ', 'إِلَى', 'الْمَدْرَسَةِ', 'صَبَاحًا'],
+        meaning: 'Ahmad pergi ke madrasah pada pagi hari',
+        type: 'ismiyyah'
+      },
+      {
+        audioNum: 18,
+        words: ['يَذْهَبُ', 'أَحْمَدُ', 'إِلَى', 'الْمَدْرَسَةِ', 'صَبَاحًا'],
+        meaning: 'Ahmad pergi ke madrasah pada pagi hari (diawali kata kerja)',
+        type: 'filiyyah'
+      },
+      {
+        audioNum: 17,
+        words: ['الطَّالِبَةُ', 'تَقْرَأُ', 'الْكِتَابَ', 'فِي', 'الْمَكْتَبَةِ'],
+        meaning: 'Siswi itu membaca buku di perpustakaan',
+        type: 'ismiyyah'
+      }
+    ];
+    let mg3Idx = 0;
+    let mg3Words = [];
+    let mg3ChosenType = '';
+    let mg3Score = 0;
+
+    function startGame3TantanganKalimat() {
+      mg3Idx = 0;
+      mg3Words = [];
+      mg3ChosenType = '';
+      mg3Score = 0;
+      renderGame3TantanganKalimat();
+    }
+
+    function renderGame3TantanganKalimat() {
+      const stage = document.getElementById('minigame-stage');
+      if (mg3Idx >= MG3_CHALLENGES.length) {
+        appState.gameScores[3] = Math.max(appState.gameScores[3], mg3Score);
+        addGamificationReward(30, mg3Score);
+        stage.innerHTML = `
+          <div class="text-center py-6 space-y-3">
+            <div class="text-5xl">🧩🏆</div>
+            <h4 class="text-xl font-extrabold text-white">Game 3: Tantangan Kalimat Selesai!</h4>
+            <p class="text-sm text-slate-300">Skor Akhir: <strong class="text-emerald-400 text-lg">${mg3Score} / 90</strong> (+30 XP)</p>
+            <button onclick="startGame3TantanganKalimat()" class="px-5 py-2.5 rounded-xl bg-emerald-400 text-navy-950 font-extrabold text-xs cursor-pointer">Main Lagi</button>
+          </div>
+        `;
+        return;
+      }
+
+      const ch = MG3_CHALLENGES[mg3Idx];
+      const shuffled = [...ch.words].sort(() => 0.5 - Math.random());
+
+      stage.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div>
+              <h4 class="text-base sm:text-lg font-extrabold text-white">Game 3: Tantangan Kalimat &amp; Jenis Jumlah</h4>
+              <p class="text-xs text-slate-400">Susun kalimat untuk arti: <strong class="text-amber-300">"${ch.meaning}"</strong>, lalu pilih jenis jumlahnya!</p>
+            </div>
+            <span class="text-xs font-extrabold text-emerald-400">Soal ${mg3Idx + 1}/${MG3_CHALLENGES.length} • Skor: ${mg3Score}</span>
+          </div>
+
+          <div dir="rtl" class="min-h-[60px] p-3.5 rounded-2xl bg-navy-950 border-2 border-dashed border-amber-400/40 flex flex-wrap items-center gap-2">
+            ${mg3Words.length === 0 ? '<span class="text-xs text-slate-500 font-sans">Klik kata di bawah untuk menyusun kalimat...</span>' :
+              mg3Words.map((w, i) => `<button onclick="removeMG3Word(${i})" class="arabic-text px-3 py-1.5 rounded-xl bg-amber-400 text-navy-950 text-lg font-bold cursor-pointer">${w}</button>`).join('')
+            }
+          </div>
+
+          <div dir="rtl" class="flex flex-wrap justify-center gap-2">
+            ${shuffled.map(w => `
+              <button onclick="addMG3Word('${w}')" class="arabic-text px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-white/15 text-lg font-bold text-white cursor-pointer">${w}</button>
+            `).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <button onclick="mg3ChosenType='ismiyyah'; renderGame3TantanganKalimat();" class="px-4 py-2 rounded-xl border text-xs font-extrabold cursor-pointer ${mg3ChosenType === 'ismiyyah' ? 'bg-amber-400 text-navy-950 border-amber-300' : 'bg-navy-950 text-amber-300 border-white/15'}">
+              الجُمْلَةُ الاسْمِيَّةُ (Ismiyyah)
+            </button>
+            <button onclick="mg3ChosenType='filiyyah'; renderGame3TantanganKalimat();" class="px-4 py-2 rounded-xl border text-xs font-extrabold cursor-pointer ${mg3ChosenType === 'filiyyah' ? 'bg-sky-400 text-navy-950 border-sky-300' : 'bg-navy-950 text-sky-300 border-white/15'}">
+              الجُمْلَةُ الْفِعْلِيَّةُ (Fi'liyyah)
+            </button>
+          </div>
+
+          <div class="flex justify-center gap-2.5">
+            <button onclick="mg3Words=[]; mg3ChosenType=''; renderGame3TantanganKalimat();" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-bold text-slate-300 cursor-pointer">Reset</button>
+            <button onclick="verifyMG3()" class="px-5 py-2 rounded-xl bg-emerald-400 text-navy-950 font-extrabold text-xs cursor-pointer">Periksa Jawaban</button>
+          </div>
+          <p id="mg3-fb" class="text-center text-xs font-bold"></p>
+        </div>
+      `;
+    }
+
+    function addMG3Word(w) { mg3Words.push(w); renderGame3TantanganKalimat(); }
+    function removeMG3Word(i) { mg3Words.splice(i, 1); renderGame3TantanganKalimat(); }
+
+    function verifyMG3() {
+      const ch = MG3_CHALLENGES[mg3Idx];
+      const fb = document.getElementById('mg3-fb');
+      if (!mg3ChosenType) {
+        fb.className = 'text-center text-xs font-bold text-amber-300';
+        fb.textContent = 'Pilih jenis jumlahnya terlebih dahulu (Ismiyyah atau Fi\'liyyah)!';
+        return;
+      }
+      if (mg3Words.join(' ') === ch.words.join(' ') && mg3ChosenType === ch.type) {
+        mg3Score += 30;
+        playBab2Audio(ch.audioNum);
+        fb.className = 'text-center text-xs font-bold text-emerald-400';
+        fb.textContent = 'Luar Biasa! Susunan kalimat dan jenis jumlah benar (+30 Poin).';
+        mg3Idx++;
+        mg3Words = [];
+        mg3ChosenType = '';
+        setTimeout(renderGame3TantanganKalimat, 1100);
+      } else {
+        fb.className = 'text-center text-xs font-bold text-rose-400';
+        fb.textContent = 'Susunan kata atau jenis jumlah belum tepat, coba periksa kembali.';
+      }
+    }
+
+    // =========================================================================
+    // 6. EVALUASI AKHIR BAB 2 (10 SOAL TERPADU) & HASIL BELAJAR
+    // =========================================================================
+    const EVALUASI_BAB2 = [
+      {
+        type: 'Pilihan Ganda',
+        q: '1. Arti ungkapan <span class="arabic-text text-amber-300 text-lg">أَسْتَيْقِظُ مِنَ النَّوْمِ</span> adalah ...',
+        opts: ['Saya bangun tidur', 'Saya sarapan pagi', 'Saya berangkat sekolah', 'Saya mengerjakan PR'],
+        ans: 0,
+        exp: 'أَسْتَيْقِظُ مِنَ النَّوْمِ artinya saya bangun tidur.'
+      },
+      {
+        type: 'Mencocokkan Kosakata',
+        q: '2. Pasangan arti Bahasa Indonesia yang tepat untuk <span class="arabic-text text-amber-300 text-lg">أَعْمَلُ الْوَاجِبَ الْمَنْزِلِيَّ</span> adalah ...',
+        opts: ['Membaca buku di perpustakaan', 'Mengerjakan pekerjaan rumah (PR)', 'Shalat Dzuhur berjamaah', 'Mandi di kamar mandi'],
+        ans: 1,
+        exp: 'الْوَاجِبُ الْمَنْزِلِيُّ berarti pekerjaan rumah (PR).'
+      },
+      {
+        type: 'Melengkapi Kalimat',
+        q: '3. أَتَنَاوَلُ ... مَعَ أُسْرَتِي فِي الْمَطْبَخِ صَبَاحًا. (Saya makan ... bersama keluargaku di dapur pada pagi hari).',
+        opts: ['الْفُطُورَ (Sarapan)', 'الْحَمَّامَ (Kamar mandi)', 'الْفَصْلَ (Kelas)', 'النَّوْمَ (Tidur)'],
+        ans: 0,
+        exp: 'Makan di pagi hari disebut الْفُطُورُ (sarapan).'
+      },
+      {
+        type: 'Pemahaman Istima\'',
+        q: '4. Berdasarkan percakapan Hasan &amp; Umar (#12), pada pukul berapa Umar berangkat ke madrasah?',
+        opts: ['04.30 pagi', '06.00 pagi', '06.30 pagi (السَّادِسَةِ وَالنِّصْفِ)', '07.00 pagi'],
+        ans: 2,
+        exp: 'Umar berangkat ke madrasah pukul 06.30 pagi.'
+      },
+      {
+        type: 'Memahami Bacaan',
+        q: '5. Berdasarkan teks Qira’ah Ahmad, apa yang dilakukan Ahmad setelah pulang sekolah pukul 12.00 siang?',
+        opts: ['Langsung tidur sampai pagi', 'Makan siang dan beristirahat sebentar (يَتَنَاوَلُ الْغَدَاءَ وَيَسْتَرِيحُ قَلِيلًا)', 'Pergi ke kantin sekolah', 'Shalat Subuh di masjid'],
+        ans: 1,
+        exp: 'Setelah pulang pukul 12.00, Ahmad makan siang (الْغَدَاءُ) dan beristirahat sebentar.'
+      },
+      {
+        type: 'Jumlah Ismiyyah / Fi\'liyyah',
+        q: '6. Kalimat <span class="arabic-text text-amber-300 text-lg">أَحْمَدُ يَذْهَبُ إِلَى الْمَدْرَسَةِ صَبَاحًا</span> termasuk jenis kalimat ...',
+        opts: ['الجُمْلَةُ الاسْمِيَّةُ (Jumlah Ismiyyah)', 'الجُمْلَةُ الْفِعْلِيَّةُ (Jumlah Fi’liyyah)', 'حَرْفُ الْجَرِّ (Huruf Jar)', 'اِسْمُ الإِشَارَةِ (Kata Tunjuk)'],
+        ans: 0,
+        exp: 'Kalimat tersebut diawali oleh Isim (أَحْمَدُ), sehingga disebut Jumlah Ismiyyah.'
+      },
+      {
+        type: 'Jumlah Ismiyyah / Fi\'liyyah',
+        q: '7. Kalimat <span class="arabic-text text-sky-300 text-lg">تَقْرَأُ الطَّالِبَةُ الْكِتَابَ فِي الْمَكْتَبَةِ</span> termasuk jenis kalimat ...',
+        opts: ['الجُمْلَةُ الاسْمِيَّةُ (Jumlah Ismiyyah)', 'الجُمْلَةُ الْفِعْلِيَّةُ (Jumlah Fi’liyyah)', 'الْمُبْتَدَأُ وَالْخَبَرُ', 'الْعَدَدُ التَّرْتِيبِيُّ'],
+        ans: 1,
+        exp: 'Kalimat tersebut diawali oleh kata kerja/Fi’il (تَقْرَأُ), sehingga disebut Jumlah Fi’liyyah.'
+      },
+      {
+        type: 'Melengkapi Kalimat',
+        q: '8. أَرْجِعُ مِنَ الْمَدْرَسَةِ فِي السَّاعَةِ الثَّانِيَةَ عَشْرَةَ ... (Saya pulang dari sekolah pukul 12.00 ...)',
+        opts: ['صَبَاحًا (Pagi)', 'ظُهْرًا (Siang)', 'لَيْلًا (Malam)', 'فَجْرًا (Subuh)'],
+        ans: 1,
+        exp: 'Pukul 12.00 adalah waktu siang hari (ظُهْرًا).'
+      },
+      {
+        type: 'Mencocokkan Kosakata',
+        q: '9. Ungkapan Arab untuk "Saya tidur lebih awal di malam hari" adalah ...',
+        opts: ['أَنَامُ مُبَكِّرًا فِي اللَّيْلِ', 'أَسْتَيْقِظُ مُبَكِّرًا فِي الصَّبَاحِ', 'أَسْتَحِمُّ فِي الْحَمَّامِ', 'أُصَلِّي الظُّهْرَ جَمَاعَةً'],
+        ans: 0,
+        exp: 'أَنَامُ مُبَكِّرًا فِي اللَّيْلِ berarti saya tidur lebih awal di malam hari.'
+      },
+      {
+        type: 'Jumlah Ismiyyah / Fi\'liyyah',
+        q: '10. Manakah di bawah ini yang merupakan contoh <span class="arabic-text text-sky-300">الجُمْلَةُ الْفِعْلِيَّةُ</span> (Jumlah Fi’liyyah)?',
+        opts: ['الطَّالِبُ يَدْرُسُ فِي الْفَصْلِ', 'يَدْرُسُ الطَّالِبُ فِي الْفَصْلِ', 'الْمَدْرَسَةُ نَظِيفَةٌ وَجَمِيلَةٌ', 'أُسْرَتِي سَعِيدَةٌ جِدًّا'],
+        ans: 1,
+        exp: 'يَدْرُسُ الطَّالِبُ فِي الْفَصْلِ diawali kata kerja يَدْرُسُ (belajar), maka merupakan Jumlah Fi’liyyah.'
+      }
+    ];
+
+    let evalUserAnswers = {};
+
+    function renderEvaluasiSection() {
+      document.getElementById('evaluasi-questions-list').innerHTML = EVALUASI_BAB2.map((item, idx) => `
+        <div class="bg-navy-950/85 rounded-2xl p-4 sm:p-5 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-lg bg-sky-400/15 text-sky-300 text-[11px] font-bold">${item.type}</span>
+            <span class="text-[11px] text-slate-400">Bobot 10 Poin</span>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-white leading-relaxed">${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${item.opts.map((opt, oIdx) => `
+              <button onclick="selectEvalOption(${idx}, ${oIdx}, this)" class="ev-opt-${idx} text-left px-3.5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-white/10 text-xs text-slate-200 transition cursor-pointer">
+                <span class="font-bold text-amber-400 mr-1.5">${String.fromCharCode(65 + oIdx)}.</span>
+                <span class="arabic-text">${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <p id="ev-fb-${idx}" class="hidden text-xs p-2.5 rounded-xl"></p>
+        </div>
+      `).join('');
+    }
+
+    function selectEvalOption(qIdx, oIdx, btn) {
+      evalUserAnswers[qIdx] = oIdx;
+      document.querySelectorAll(`.ev-opt-${qIdx}`).forEach(b => {
+        b.classList.remove('border-amber-400', 'bg-amber-500/20', 'text-amber-200');
+      });
+      btn.classList.add('border-amber-400', 'bg-amber-500/20', 'text-amber-200');
+    }
+
+    function resetEvaluasiForm() {
+      evalUserAnswers = {};
+      renderEvaluasiSection();
+      showToast('Pilihan jawaban evaluasi telah direset.', 'info');
+    }
+
+    function submitEvaluasiBab2() {
+      if (Object.keys(evalUserAnswers).length < EVALUASI_BAB2.length) {
+        showToast(`Lengkapi semua soal terlebih dahulu (${Object.keys(evalUserAnswers).length}/10 terjawab).`, 'fallback');
+        return;
+      }
+
+      let correctCount = 0;
+      EVALUASI_BAB2.forEach((item, idx) => {
+        const userAns = evalUserAnswers[idx];
+        const fb = document.getElementById(`ev-fb-${idx}`);
+        fb.classList.remove('hidden');
+
+        if (userAns === item.ans) {
+          correctCount++;
+          fb.className = 'text-xs p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200';
+          fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> <strong>Benar!</strong> ${item.exp}`;
+        } else {
+          fb.className = 'text-xs p-2.5 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200';
+          fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Salah.</strong> Jawaban benar: <strong>${String.fromCharCode(65 + item.ans)}</strong>. ${item.exp}`;
+        }
+      });
+
+      const finalScore = correctCount * 10;
+      const wrongCount = EVALUASI_BAB2.length - correctCount;
+
+      appState.evalSubmitted = true;
+      appState.evalScore = finalScore;
+      appState.evalCorrect = correctCount;
+      appState.evalWrong = wrongCount;
+      addGamificationReward(40, finalScore);
+
+      showToast(`Evaluasi selesai! Nilai kamu: ${finalScore} / 100`, 'success');
+      setTimeout(() => navigateSection('sec-hasil'), 900);
+    }
+
+    function updateHeaderAndResults() {
+      const lvl = Math.max(1, Math.floor(appState.xp / 100) + 1);
+      const prog = calculateBab2Progress();
+
+      document.getElementById('hdr-level').textContent = lvl;
+      document.getElementById('hdr-xp').textContent = appState.xp;
+      document.getElementById('hdr-points').textContent = appState.points;
+      document.getElementById('hdr-progress-text').textContent = `${prog}%`;
+      document.getElementById('hdr-progress-bar').style.width = `${prog}%`;
+
+      ['sec-mufradat', 'sec-istima', 'sec-qiraah', 'sec-qawaid'].forEach(id => {
+        const chk = document.getElementById(`chk-${id}`);
+        if (chk) chk.classList.toggle('hidden', !appState.completedSections.includes(id));
+      });
+      if (Object.values(appState.gameScores).some(s => s > 0)) {
+        document.getElementById('chk-sec-games').classList.remove('hidden');
+      }
+      if (appState.evalSubmitted) {
+        document.getElementById('chk-sec-evaluasi').classList.remove('hidden');
+      }
+
+      // Update Kartu Hasil Belajar (#sec-hasil)
+      document.getElementById('res-final-score').textContent = appState.evalScore;
+      document.getElementById('res-correct').textContent = appState.evalCorrect;
+      document.getElementById('res-wrong').textContent = appState.evalWrong;
+      document.getElementById('res-total-points').textContent = appState.points;
+      document.getElementById('res-total-xp').textContent = appState.xp;
+      document.getElementById('res-completion-pct').textContent = `${prog}%`;
+
+      const badges = [
+        { icon: '📖', title: 'Hafizh Mufradat', ok: appState.completedSections.includes('sec-mufradat') },
+        { icon: '🎧', title: 'Pendengar Cermat', ok: appState.completedSections.includes('sec-istima') },
+        { icon: '📐', title: 'Ahli Qawa\'id', ok: appState.completedSections.includes('sec-qawaid') },
+        { icon: '🏆', title: 'Mumtaz Bab 2', ok: appState.evalScore >= 80 }
+      ];
+      document.getElementById('res-badges-row').innerHTML = badges.map(b => `
+        <div class="p-3 rounded-xl border ${b.ok ? 'bg-navy-900 border-amber-400/40' : 'bg-navy-950/50 border-white/5 opacity-45 grayscale'}">
+          <div class="text-2xl">${b.icon}</div>
+          <p class="font-bold text-white mt-1">${b.title}</p>
+        </div>
+      `).join('');
+
+      if (appState.evalSubmitted) {
+        if (appState.evalScore >= 80) {
+          document.getElementById('res-motivation-icon').textContent = '🏆';
+          document.getElementById('res-motivation-title').textContent = 'مُمْتَازٌ جِدًّا! (Luar Biasa / Mumtaz!)';
+          document.getElementById('res-motivation-desc').textContent = `Selamat! Kamu meraih nilai ${appState.evalScore}/100 pada Bab 2 (يَوْمِيَّاتُنَا). Penguasaan kosakata, bacaan, dan kaidah Jumlah Ismiyyah & Fi'liyyah sudah sangat baik!`;
+        } else if (appState.evalScore >= 60) {
+          document.getElementById('res-motivation-icon').textContent = '👏';
+          document.getElementById('res-motivation-title').textContent = 'جَيِّدٌ جِدًّا! (Bagus, Terus Tingkatkan!)';
+          document.getElementById('res-motivation-desc').textContent = `Nilai kamu ${appState.evalScore}/100. Ulangi kembali bagian Qawa'id dan Mini Game agar pemahamanmu semakin mantap menuju nilai sempurna!`;
+        } else {
+          document.getElementById('res-motivation-icon').textContent = '💪';
+          document.getElementById('res-motivation-title').textContent = 'لَا تَيْأَسْ! (Jangan Menyerah, Ayo Belajar Lagi!)';
+          document.getElementById('res-motivation-desc').textContent = `Nilai kamu ${appState.evalScore}/100. Simak kembali kosakata Mufradat, audio Istima', dan perbedaan Jumlah Ismiyyah vs Fi'liyyah lalu coba evaluasi ulang.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. NAVIGASI SUBBAB & MODAL
+    // =========================================================================
+    const SECTION_IDS = ['sec-pembuka', 'sec-mufradat', 'sec-istima', 'sec-qiraah', 'sec-qawaid', 'sec-games', 'sec-evaluasi', 'sec-hasil'];
+
+    function navigateSection(targetId) {
+      SECTION_IDS.forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== targetId);
+        const btn = document.getElementById(`nav-${id}`);
+        if (btn) {
+          btn.className = id === targetId
+            ? 'mod-tab-btn shrink-0 px-3 py-1.5 rounded-xl bg-amber-400 text-navy-950 font-extrabold text-[11px] flex items-center gap-1.5 transition cursor-pointer'
+            : 'mod-tab-btn shrink-0 px-3 py-1.5 rounded-xl bg-navy-900 text-slate-300 hover:text-white border border-white/10 font-bold text-[11px] flex items-center gap-1.5 transition cursor-pointer';
+        }
+      });
+
+      if (targetId === 'sec-games') selectMiniGame(1);
+      if (targetId === 'sec-hasil') updateHeaderAndResults();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMateriNavModal() {
+      const m = document.getElementById('modal-materi-nav');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openAudioInfoModal() {
+      document.getElementById('audio-info-list').innerHTML = AUDIO_MAP.map(a => `
+        <div class="p-3 rounded-xl bg-navy-950/90 border border-white/10 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[11px] font-extrabold">#${a.num}</span>
+              <code class="text-sky-300 font-mono font-bold">${a.rawPath}</code>
+              <span class="text-[11px] text-emerald-300 font-semibold">${a.section}</span>
+            </div>
+            <p class="arabic-text text-base font-bold text-white truncate mt-0.5">${a.arabic}</p>
+            <p class="text-[11px] text-slate-400 truncate">${a.meaning}</p>
+          </div>
+          <button onclick="playBab2Audio(${a.num}, this)" class="relative px-3 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-navy-950 text-xs font-extrabold shrink-0 cursor-pointer">
+            <i class="fa-solid fa-play mr-1"></i>Uji #${a.num}
+          </button>
+        </div>
+      `).join('');
+
+      const m = document.getElementById('modal-audio-info');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openProfileModal() {
+      let profile = { name: 'Siswa MTs Kelas VIII', studentClass: 'VIII-A MTs', avatar: '🧑‍🎓' };
+      try {
+        const saved = JSON.parse(localStorage.getItem('arabiPlay_profile') || 'null');
+        if (saved) profile = { ...profile, ...saved };
+      } catch (e) {}
+
+      const lvl = Math.max(1, Math.floor(appState.xp / 100) + 1);
+      const prog = calculateBab2Progress();
+
+      document.getElementById('profile-modal-body').innerHTML = `
+        <div class="flex items-center gap-3 p-4 rounded-2xl bg-navy-950/80 border border-white/10">
+          <div class="w-12 h-12 rounded-2xl bg-amber-400/20 text-2xl flex items-center justify-center">${profile.avatar}</div>
+          <div>
+            <p class="text-sm font-extrabold text-white">${profile.name}</p>
+            <p class="text-[11px] text-slate-400">${profile.studentClass} • Level ${lvl} • ${appState.xp} XP • ${appState.points} Poin</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-navy-950/80 border border-white/10 space-y-2">
+          <p class="font-extrabold text-amber-400 uppercase tracking-wider text-[11px]">Rekap Belajar Bab 2 (يَوْمِيَّاتُنَا)</p>
+          <div class="flex justify-between"><span>Progres Materi Bab 2</span><strong class="text-amber-300">${prog}%</strong></div>
+          <div class="flex justify-between"><span>Modul Selesai</span><strong class="text-emerald-300">${appState.completedSections.length} / 4 Bagian</strong></div>
+          <div class="flex justify-between"><span>Nilai Evaluasi Akhir</span><strong class="text-sky-300">${appState.evalSubmitted ? appState.evalScore + ' / 100' : 'Belum dikerjakan'}</strong></div>
+          <div class="flex justify-between"><span>Skor Mini Game 1 / 2 / 3</span><strong class="text-purple-300">${appState.gameScores[1]} / ${appState.gameScores[2]} / ${appState.gameScores[3]}</strong></div>
+        </div>
+      `;
+
+      const m = document.getElementById('modal-profile');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModalById(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        mp3: 'border-sky-400/45 text-sky-200',
+        fallback: 'border-amber-500/45 text-amber-200',
+        success: 'border-emerald-400/45 text-emerald-200',
+        info: 'border-white/20 text-slate-200'
+      };
+      const icons = {
+        mp3: 'fa-file-audio text-sky-400',
+        fallback: 'fa-volume-high text-amber-400',
+        success: 'fa-circle-check text-emerald-400',
+        info: 'fa-circle-info text-slate-300'
+      };
+
+      toast.className = `pointer-events-auto bg-navy-900/95 backdrop-blur-md border ${styles[type] || styles.info} px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 text-xs font-semibold transition-all duration-300`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span class="truncate">${msg}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 250);
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 8. INISIALISASI HALAMAN BAB 2
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMufradat('all');
+      renderIstimaQuiz();
+      renderQiraahSection();
+      renderQawaidDrills();
+      renderEvaluasiSection();
+      updateHeaderAndResults();
+    });
+  </script>
+</body>
+</html>

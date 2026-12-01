@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARABI PLAY — Dashboard Bahasa Arab MTs Kelas VIII</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Amiri / Scheherazade New -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@500;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', '"Scheherazade New"', 'serif'],
+          },
+          colors: {
+            navy: {
+              950: '#071024',
+              900: '#0f1c3a',
+              800: '#16284f',
+              700: '#1e3668',
+              600: '#294785',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #071024;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.12) 0%, transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(245, 158, 11, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(22, 40, 79, 0.55) 0%, transparent 50%);
+      color: #F8FAFC;
+      padding-bottom: 94px;
+    }
+
+    .glass-panel {
+      background: rgba(15, 28, 58, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 14px 34px -10px rgba(3, 8, 22, 0.7);
+    }
+
+    .glass-card-hover {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 20px 38px -12px rgba(3, 8, 22, 0.85), 0 0 22px rgba(56, 189, 248, 0.12);
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.95;
+    }
+
+    .islamic-dots {
+      background-image: radial-gradient(rgba(245, 158, 11, 0.14) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    /* Animasi Gelombang Suara saat Audio Diputar */
+    @keyframes soundWave {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+
+    .wave-bar {
+      width: 3px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #38bdf8;
+      transition: height 0.2s ease;
+    }
+
+    .is-playing .wave-bar {
+      background-color: #f59e0b;
+      animation: soundWave 0.75s ease-in-out infinite;
+    }
+    .is-playing .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .is-playing .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .is-playing .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500 selection:text-navy-950">
+
+  <!-- Toast Notifikasi Non-Blocking -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-3 sm:px-0"></div>
+
+  <!-- HEADER STICKY UTAMA -->
+  <header class="sticky top-0 z-30 bg-navy-950/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <!-- Kiri: Brand ARABI PLAY -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 via-amber-400 to-sky-400 p-[2px] shadow-lg shadow-amber-500/20 shrink-0">
+          <div class="w-full h-full bg-navy-950 rounded-[14px] flex items-center justify-center">
+            <span class="arabic-text text-2xl font-bold text-amber-400 leading-none pt-1">ع</span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+              ARABI <span class="text-amber-400">PLAY</span>
+            </h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-400/15 text-sky-300 border border-sky-400/30">
+              MTs Kelas VIII
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400">Portal Pembelajaran Bahasa Arab Interaktif (KMA 183)</p>
+        </div>
+      </div>
+
+      <!-- Kanan: Tombol Info File Audio + Pill Gamifikasi -->
+      <div class="flex items-center gap-2">
+        <button onclick="openAudioInfoModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-sky-400/15 hover:bg-sky-400/25 text-sky-300 border border-sky-400/35 text-[11px] font-extrabold flex items-center gap-1.5 transition cursor-pointer" title="Lihat Pemetaan Folder audio index/">
+          <i class="fa-solid fa-headphones"></i>
+          <span class="hidden md:inline">Info File Audio</span>
+          <span class="md:hidden">Audio</span>
+        </button>
+
+        <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-navy-800 border border-amber-500/30 text-[11px] font-extrabold text-amber-400" title="Level Siswa">
+          <i class="fa-solid fa-crown"></i>
+          <span>Lv.<span id="hdr-level">1</span></span>
+        </div>
+
+        <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-navy-800 border border-sky-400/30 text-[11px] font-extrabold text-sky-300" title="Total XP">
+          <i class="fa-solid fa-bolt"></i>
+          <span><span id="hdr-xp">0</span> XP</span>
+        </div>
+
+        <button onclick="switchMainTab('profile')" class="flex items-center gap-2 pl-2 pr-2.5 py-1 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition cursor-pointer" title="Buka Tab Profile">
+          <span id="hdr-avatar" class="text-base">🧑‍🎓</span>
+          <span id="hdr-name" class="hidden lg:inline text-xs font-bold text-slate-200 max-w-[110px] truncate">Siswa MTs</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA MULTI-TAB -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: DASHBOARD UTAMA                                              -->
+    <!-- =================================================================== -->
+    <section id="tab-view-dashboard" class="space-y-6">
+
+      <!-- 1. HERO BANNER + PEMUTAR AUDIO FOLDER 'audio index/' -->
+      <div class="glass-panel islamic-dots rounded-3xl p-5 sm:p-7 border border-amber-500/25 relative overflow-hidden">
+        <div class="absolute -right-14 -top-14 w-56 h-56 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-14 -bottom-14 w-56 h-56 rounded-full bg-sky-400/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-5 border-b border-white/10">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/15 border border-sky-400/30 text-sky-300 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+              <span>Assalamu'alaikum, <span id="hero-student-name" class="text-white">Siswa MTs Kelas VIII</span>!</span>
+            </div>
+            <h2 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Selamat Datang di <span class="text-amber-400">ARABI PLAY</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+              Belajar Bahasa Arab MTs Kelas VIII (KMA 183) jadi lebih mudah dan menyenangkan dengan audio native berharakat, kaidah tata bahasa interaktif, dan mini-game edukatif.
+            </p>
+          </div>
+
+          <!-- Tombol Kontrol Cepat Audio Dashboard -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="playDashboardAudioSequence()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-navy-950 font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-amber-500/25 transition cursor-pointer">
+              <i class="fa-solid fa-play"></i>
+              <span>Putar Sambutan &amp; Motivasi</span>
+            </button>
+            <button onclick="stopDashboardAudio()" class="px-3.5 py-2.5 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer">
+              <i class="fa-solid fa-stop"></i>
+              <span>Stop</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KARTU PEMUTAR AUDIO LOKAL (audio index/audio1.mp3 & audio index/audio2.mp3) -->
+        <div class="relative z-10 mt-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-folder-open text-amber-400"></i>
+              <span>Audio Pengantar Dashboard (<code class="bg-navy-950 px-1.5 py-0.5 rounded text-amber-300">audio index/audio1.mp3 – audio2.mp3</code>)</span>
+            </span>
+            <button onclick="openAudioInfoModal()" class="text-[11px] font-bold text-amber-400 hover:underline cursor-pointer">
+              Lihat Detail Pemetaan Audio →
+            </button>
+          </div>
+
+          <div id="dashboard-audio-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Dirender otomatis oleh JS dari DASHBOARD_AUDIO_MAP -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. RINGKASAN STATISTIK GAMIFIKASI & LANJUTKAN BELAJAR BAB 1 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Kartu Lanjutkan Belajar Bab 1 (7 Kolom) -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-6 border border-sky-400/25 flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 text-[11px] font-extrabold">
+                <i class="fa-solid fa-circle-play"></i>
+                <span>Materi Utama Tersedia • Terhubung Real-Time</span>
+              </span>
+              <div class="flex items-baseline gap-2.5 flex-wrap pt-1">
+                <h3 class="text-lg sm:text-xl font-extrabold text-white">Bab 1: Jam dan Waktu</h3>
+                <span class="arabic-text text-2xl sm:text-3xl font-bold text-amber-400">السَّاعَةُ</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Mufradat jam &amp; waktu, Qawaid <em>Al-'Adad At-Tartibiy</em>, 5 Hiwar beraudio, Qira'ah Fathi, Kitabah jadwal harian, 30 soal latihan &amp; 4 mini-game.
+              </p>
+            </div>
+
+            <a href="materi1.html" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-navy-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 transition shrink-0">
+              <span>Buka Bab 1</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- Progress Bar Bab 1 -->
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-slate-300 font-semibold">Progres Penguasaan Bab 1 (<span class="arabic-text text-amber-300">السَّاعَةُ</span>)</span>
+              <span id="dash-bab1-pct" class="font-extrabold text-amber-400">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden p-0.5">
+              <div id="dash-bab1-bar" class="h-full bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-3 text-[11px]">
+              <div class="bg-navy-950/80 rounded-xl px-3 py-2 border border-white/5 flex items-center justify-between">
+                <span class="text-slate-400">Subbab</span>
+                <span id="dash-bab1-sub" class="font-extrabold text-white">0/6</span>
+              </div>
+              <div class="bg-navy-950/80 rounded-xl px-3 py-2 border border-white/5 flex items-center justify-between">
+                <span class="text-slate-400">Latihan</span>
+                <span id="dash-bab1-quiz" class="font-extrabold text-sky-300">0/30</span>
+              </div>
+              <div class="bg-navy-950/80 rounded-xl px-3 py-2 border border-white/5 flex items-center justify-between">
+                <span class="text-slate-400">Mini-Game</span>
+                <span id="dash-bab1-game" class="font-extrabold text-amber-300">0/4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Statistik XP, Level, Poin & Progres Keseluruhan 6 Bab (5 Kolom) -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>Statistik Belajar Siswa</span>
+            </span>
+            <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">Rekap Progres &amp; Gamifikasi</h3>
+
+            <div class="grid grid-cols-2 gap-3 mt-4">
+              <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-amber-500/25">
+                <p class="text-[11px] text-slate-400">Total XP &amp; Level</p>
+                <p class="text-lg font-extrabold text-amber-400 mt-0.5"><span id="stat-xp">0</span> XP <span class="text-xs text-slate-300 font-bold">(Lv.<span id="stat-level">1</span>)</span></p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-sky-400/25">
+                <p class="text-[11px] text-slate-400">Total Poin Skor</p>
+                <p class="text-lg font-extrabold text-sky-300 mt-0.5"><span id="stat-points">0</span> Poin</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-emerald-400/25">
+                <p class="text-[11px] text-slate-400">Progres 6 Bab</p>
+                <p class="text-lg font-extrabold text-emerald-400 mt-0.5"><span id="stat-overall-pct">0</span>%</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-purple-400/25">
+                <p class="text-[11px] text-slate-400">Lencana (Badges)</p>
+                <p class="text-lg font-extrabold text-purple-300 mt-0.5"><span id="stat-badges">1</span> / 6</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-slate-400">Ingin melihat lencana &amp; edit profil?</span>
+            <button onclick="switchMainTab('profile')" class="font-extrabold text-sky-300 hover:text-amber-400 transition cursor-pointer">
+              Buka Profile →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. RINGKASAN 6 MATERI PEMBELAJARAN MTs KELAS VIII (KMA 183) -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-layer-group text-amber-400"></i>
+              <span>Kurikulum Kemenag MTs Kelas VIII (KMA 183)</span>
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">6 Bab Materi Bahasa Arab</h3>
+          </div>
+          <button onclick="switchMainTab('materi')" class="text-xs font-extrabold text-amber-400 hover:underline self-start sm:self-auto cursor-pointer">
+            Lihat Katalog &amp; Detail Kompetensi Dasar →
+          </button>
+        </div>
+
+        <div id="dashboard-chapters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Kartu 6 Bab dirender via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: KATALOG LENGKAP MATERI (6 BAB + FILTER + DETAIL KD)          -->
+    <!-- =================================================================== -->
+    <section id="tab-view-materi" class="hidden space-y-5">
+      <div class="glass-panel rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Katalog Silabus KMA 183</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Daftar Lengkap Materi Bahasa Arab Kelas VIII</h2>
+            <p class="text-xs text-slate-300 mt-0.5">Filter berdasarkan semester atau status pembelajaran, serta pelajari Kompetensi Dasar tiap bab.</p>
+          </div>
+
+          <!-- Filter Status / Semester -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterCatalog('all', this)" class="cat-filter-btn px-3.5 py-2 rounded-xl bg-amber-500 text-navy-950 font-extrabold text-xs cursor-pointer">Semua (6 Bab)</button>
+            <button onclick="filterCatalog('sem1', this)" class="cat-filter-btn px-3.5 py-2 rounded-xl bg-white/10 text-slate-300 font-bold text-xs cursor-pointer">Semester 1 (Bab 1–3)</button>
+            <button onclick="filterCatalog('sem2', this)" class="cat-filter-btn px-3.5 py-2 rounded-xl bg-white/10 text-slate-300 font-bold text-xs cursor-pointer">Semester 2 (Bab 4–6)</button>
+            <button onclick="filterCatalog('active', this)" class="cat-filter-btn px-3.5 py-2 rounded-xl bg-white/10 text-slate-300 font-bold text-xs cursor-pointer">Aktif &amp; Progres</button>
+          </div>
+        </div>
+
+        <div id="catalog-chapters-list" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+          <!-- Kartu detail katalog dirender via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: PROFILE SISWA, PENCAPAIAN, BADGES & RESET PROGRES            -->
+    <!-- =================================================================== -->
+    <section id="tab-view-profile" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Form Edit Profil Siswa (5 Kolom) -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center gap-3 pb-4 border-b border-white/10">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-user-pen"></i>
+            </div>
+            <div>
+              <h2 class="text-lg font-extrabold text-white">Profil Siswa</h2>
+              <p class="text-xs text-slate-400">Sesuaikan identitas belajar Anda</p>
+            </div>
+          </div>
+
+          <form onsubmit="saveStudentProfile(event)" class="mt-4 space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-2">Pilih Avatar</label>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="pickAvatar('🧑‍🎓')" class="av-btn w-11 h-11 rounded-xl bg-navy-800 border border-white/15 text-xl flex items-center justify-center cursor-pointer">🧑‍🎓</button>
+                <button type="button" onclick="pickAvatar('🧕')" class="av-btn w-11 h-11 rounded-xl bg-navy-800 border border-white/15 text-xl flex items-center justify-center cursor-pointer">🧕</button>
+                <button type="button" onclick="pickAvatar('👳‍♂️')" class="av-btn w-11 h-11 rounded-xl bg-navy-800 border border-white/15 text-xl flex items-center justify-center cursor-pointer">👳‍♂️</button>
+                <button type="button" onclick="pickAvatar('👦')" class="av-btn w-11 h-11 rounded-xl bg-navy-800 border border-white/15 text-xl flex items-center justify-center cursor-pointer">👦</button>
+                <button type="button" onclick="pickAvatar('👧')" class="av-btn w-11 h-11 rounded-xl bg-navy-800 border border-white/15 text-xl flex items-center justify-center cursor-pointer">👧</button>
+              </div>
+              <input type="hidden" id="prof-avatar-input" value="🧑‍🎓" />
+            </div>
+
+            <div>
+              <label for="prof-name-input" class="block text-xs font-bold text-slate-300 mb-1">Nama Lengkap Siswa</label>
+              <input id="prof-name-input" type="text" required placeholder="Masukkan nama lengkap..." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <div>
+              <label for="prof-class-input" class="block text-xs font-bold text-slate-300 mb-1">Kelas &amp; Madrasah</label>
+              <input id="prof-class-input" type="text" placeholder="Contoh: VIII-A MTsN 1" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="openConfirmResetModal()" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 text-xs font-extrabold cursor-pointer">
+                <i class="fa-solid fa-rotate-left mr-1"></i> Reset Progres
+              </button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-navy-950 font-extrabold text-xs shadow-lg shadow-amber-500/20 cursor-pointer">
+                <i class="fa-solid fa-check mr-1"></i> Simpan Profil
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Statistik Pencapaian, Lencana & Rekap Nilai (7 Kolom) -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Pencapaian &amp; Penghargaan</span>
+            <h3 class="text-lg font-extrabold text-white mt-0.5">Koleksi Lencana (Badges) &amp; Rapor Belajar</h3>
+          </div>
+
+          <div id="profile-badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <!-- Dirender via JS -->
+          </div>
+
+          <div class="bg-navy-950/80 rounded-2xl p-4 border border-white/10 space-y-2.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Rincian Progres Bab 1 – Bab 6</h4>
+            <div id="profile-chapters-recap" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL INFO FILE AUDIO ('audio index/audio1.mp3' & 'audio index/audio2.mp3') -->
+  <div id="modal-audio-info" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-navy-950/85 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-navy-900 border border-sky-400/30 w-full max-w-2xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[86vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3.5 border-b border-white/10">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <i class="fa-solid fa-folder-open text-amber-400"></i>
+            <span>Pemetaan Folder <code class="text-sky-300">audio index/</code></span>
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">Daftar lengkap 2 file MP3 pada halaman Dashboard (index.html)</p>
+        </div>
+        <button onclick="closeModal('modal-audio-info')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="modal-audio-info-body" class="mt-4 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI RESET PROGRES (PENGGANTI confirm()) -->
+  <div id="modal-confirm-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/85 backdrop-blur-sm p-4">
+    <div class="bg-navy-900 border border-rose-500/35 max-w-sm w-full rounded-3xl p-6 text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto text-xl mb-3">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h4 class="text-base font-extrabold text-white">Reset Seluruh Progres Belajar?</h4>
+      <p class="text-xs text-slate-300 mt-1.5">Data XP, Level, Poin, serta progres Bab 1–6 di perangkat ini akan diatur ulang ke 0.</p>
+      <div class="grid grid-cols-2 gap-2.5 mt-5">
+        <button onclick="closeModal('modal-confirm-reset')" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200 cursor-pointer">Batal</button>
+        <button onclick="executeResetProgress()" class="py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-xs font-extrabold text-white cursor-pointer">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIXED BOTTOM NAVIGATION BAR (3 TOMBOL: DASHBOARD, MATERI, PROFILE) -->
+  <nav aria-label="Navigasi Bawah Utama" class="fixed bottom-0 inset-x-0 z-30 bg-navy-950/95 backdrop-blur-xl border-t border-white/10">
+    <div class="max-w-lg mx-auto px-4 py-2 grid grid-cols-3 gap-2">
+      <!-- 1. Dashboard -->
+      <button id="footer-tab-dashboard" onclick="switchMainTab('dashboard')" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/35 transition cursor-pointer">
+        <i class="fa-solid fa-house text-base mb-0.5"></i>
+        <span class="text-[11px] font-extrabold tracking-wide">Dashboard</span>
+      </button>
+
+      <!-- 2. Materi -->
+      <button id="footer-tab-materi" onclick="switchMainTab('materi')" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl text-slate-400 hover:text-white hover:bg-white/5 border border-transparent transition cursor-pointer">
+        <i class="fa-solid fa-book-open text-base mb-0.5"></i>
+        <span class="text-[11px] font-bold tracking-wide">Materi</span>
+      </button>
+
+      <!-- 3. Profile -->
+      <button id="footer-tab-profile" onclick="switchMainTab('profile')" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl text-slate-400 hover:text-white hover:bg-white/5 border border-transparent transition cursor-pointer">
+        <i class="fa-solid fa-user-circle text-base mb-0.5"></i>
+        <span class="text-[11px] font-bold tracking-wide">Profile</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- JAVASCRIPT UTAMA -->
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI ARRAY AUDIO OTOMATIS ('audio index/audio1.mp3' & 'audio2.mp3')
+    // =========================================================================
+    const DASHBOARD_AUDIO_FOLDER = 'audio index';
+
+    const DASHBOARD_AUDIO_MAP = [
+      {
+        num: 1,
+        fileName: 'audio1.mp3',
+        rawPath: `${DASHBOARD_AUDIO_FOLDER}/audio1.mp3`,
+        encodedPath: encodeURI(`${DASHBOARD_AUDIO_FOLDER}/audio1.mp3`),
+        badge: 'Salam Pembuka & Pengenalan',
+        arabic: 'أَهْلًا وَسَهْلًا فِي تَطْبِيقِ أَرَابِي بْلَاي لِتَعَلُّمِ اللُّغَةِ الْعَرَبِيَّةِ لِلصَّفِّ الثَّامِنِ',
+        transliteration: "Ahlan wa sahlan fī taṭbīqi Arābī Blāy lita'allumil-lughatil-'arabiyyati liṣ-ṣaffits-tsāmin.",
+        meaning: 'Selamat datang di aplikasi ARABI PLAY untuk pembelajaran Bahasa Arab Kelas VIII.'
+      },
+      {
+        num: 2,
+        fileName: 'audio2.mp3',
+        rawPath: `${DASHBOARD_AUDIO_FOLDER}/audio2.mp3`,
+        encodedPath: encodeURI(`${DASHBOARD_AUDIO_FOLDER}/audio2.mp3`),
+        badge: 'Motivasi & Semangat Belajar',
+        arabic: 'هَيَّا نَتَعَلَّمْ اللُّغَةَ الْعَرَبِيَّةَ بِحَمَاسٍ وَنَشَاطٍ كُلَّ يَوْمٍ',
+        transliteration: "Hayyā nata'allamil-lughatal-'arabiyyata biḥamāsin wa nasyāṭin kulla yaum.",
+        meaning: 'Mari belajar Bahasa Arab dengan penuh semangat dan giat setiap hari.'
+      }
+    ];
+
+    let currentDashAudio = null;
+    let isDashSequenceCancelled = false;
+
+    function stopDashboardAudio() {
+      isDashSequenceCancelled = true;
+      if (currentDashAudio) {
+        try {
+          currentDashAudio.pause();
+          currentDashAudio.currentTime = 0;
+        } catch (e) {}
+        currentDashAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.querySelectorAll('.dash-audio-card').forEach(c => c.classList.remove('is-playing', 'border-amber-400'));
+      showToast('Pemutaran audio dihentikan.', 'info');
+    }
+
+    function playDashboardAudio(num, onEnded = null, isChained = false) {
+      if (!isChained) isDashSequenceCancelled = false;
+      if (isDashSequenceCancelled) return;
+
+      const item = DASHBOARD_AUDIO_MAP.find(a => a.num === num);
+      if (!item) return;
+
+      if (currentDashAudio) {
+        try {
+          currentDashAudio.pause();
+          currentDashAudio.currentTime = 0;
+        } catch (e) {}
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      document.querySelectorAll('.dash-audio-card').forEach(c => c.classList.remove('is-playing', 'border-amber-400'));
+      const cardEl = document.getElementById(`dash-audio-card-${num}`);
+      if (cardEl) cardEl.classList.add('is-playing', 'border-amber-400');
+
+      const clearActiveState = () => {
+        if (cardEl) cardEl.classList.remove('is-playing', 'border-amber-400');
+      };
+
+      const audio = new Audio(item.encodedPath);
+      currentDashAudio = audio;
+      let fallbackTriggered = false;
+
+      const fallbackSpeak = () => {
+        if (fallbackTriggered || isDashSequenceCancelled) return;
+        fallbackTriggered = true;
+        showToast(`Fallback suara Arab (${item.fileName} belum ditemukan di folder '${DASHBOARD_AUDIO_FOLDER}/')`, 'fallback');
+
+        if ('speechSynthesis' in window) {
+          try {
+            const utter = new SpeechSynthesisUtterance(item.arabic);
+            utter.lang = 'ar-SA';
+            utter.rate = 0.88;
+            const voices = window.speechSynthesis.getVoices();
+            const arVoice = voices.find(v => v.lang.toLowerCase().includes('ar'));
+            if (arVoice) utter.voice = arVoice;
+
+            utter.onend = () => {
+              clearActiveState();
+              if (!isDashSequenceCancelled && typeof onEnded === 'function') onEnded();
+            };
+            utter.onerror = () => {
+              clearActiveState();
+              if (!isDashSequenceCancelled && typeof onEnded === 'function') onEnded();
+            };
+            window.speechSynthesis.speak(utter);
+            return;
+          } catch (e) {}
+        }
+
+        setTimeout(() => {
+          clearActiveState();
+          if (!isDashSequenceCancelled && typeof onEnded === 'function') onEnded();
+        }, 1200);
+      };
+
+      audio.onended = () => {
+        clearActiveState();
+        if (!isDashSequenceCancelled && typeof onEnded === 'function') onEnded();
+      };
+
+      audio.onerror = () => fallbackSpeak();
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          showToast(`Memutar ${item.rawPath}`, 'mp3');
+        }).catch(() => fallbackSpeak());
+      }
+    }
+
+    function playDashboardAudioSequence() {
+      isDashSequenceCancelled = false;
+      playDashboardAudio(1, () => {
+        if (!isDashSequenceCancelled) {
+          setTimeout(() => playDashboardAudio(2, null, true), 350);
+        }
+      }, true);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function renderDashboardAudioCards() {
+      const container = document.getElementById('dashboard-audio-cards');
+      container.innerHTML = DASHBOARD_AUDIO_MAP.map(item => `
+        <div id="dash-audio-card-${item.num}" class="dash-audio-card bg-navy-950/85 rounded-2xl p-4 border border-white/10 transition flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/35 font-mono text-[11px] font-extrabold">
+                ${item.fileName}
+              </span>
+              <span class="text-[11px] font-bold text-sky-300">${item.badge}</span>
+            </div>
+
+            <!-- Indikator Gelombang Suara -->
+            <div class="flex items-end gap-1 h-5 px-1" aria-hidden="true">
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <p class="arabic-text text-lg sm:text-xl font-bold text-white">${item.arabic}</p>
+            <p class="text-[11px] italic text-amber-300/90">${item.transliteration}</p>
+            <p class="text-xs text-slate-300">${item.meaning}</p>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+            <code class="text-[10px] text-slate-400 font-mono truncate">${item.rawPath}</code>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="playDashboardAudio(${item.num})" class="px-3 py-1.5 rounded-xl bg-sky-400/20 hover:bg-sky-400/30 text-sky-300 border border-sky-400/35 text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer">
+                <i class="fa-solid fa-play text-[10px]"></i>
+                <span>Putar</span>
+              </button>
+              <button onclick="stopDashboardAudio()" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border border-white/10 text-xs font-bold transition cursor-pointer" title="Stop Audio">
+                <i class="fa-solid fa-stop text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 2. DATA 6 MATERI PEMBELAJARAN MTs KELAS VIII (KMA 183)
+    // =========================================================================
+    const CHAPTERS_DATA = [
+      {
+        id: 1,
+        file: 'materi1.html',
+        semester: 'sem1',
+        semesterLabel: 'Semester 1',
+        babArab: 'الدَّرْسُ الأَوَّلُ',
+        arabicTitle: 'السَّاعَةُ',
+        transliteration: "As-Sā'ah",
+        indoTitle: 'Jam dan Waktu',
+        qawaid: "Al-'Adad At-Tartibiy (الْعَدَدُ التَّرْتِيبِيُّ)",
+        subbabCount: '6 Subbab • 30 Soal • 4 Game',
+        isReady: true,
+        kdSummary: 'Memahami fungsi sosial, struktur teks, dan unsur kebahasaan tentang jam dan waktu serta bilangan bertingkat (Adad Tartibi).'
+      },
+      {
+        id: 2,
+        file: 'materi2.html',
+        semester: 'sem1',
+        semesterLabel: 'Semester 1',
+        babArab: 'الدَّرْسُ الثَّانِي',
+        arabicTitle: 'يَوْمِيَّاتُنَا',
+        transliteration: 'Yaumiyyātunā',
+        indoTitle: 'Aktivitas Sehari-hari',
+        qawaid: 'Jumlah Ismiyah (الْجُمْلَةُ الِاسْمِيَّةُ)',
+        subbabCount: '6 Subbab • 25 Soal • 3 Game',
+        isReady: false,
+        kdSummary: 'Mengungkapkan kegiatan rutin harian di rumah dan madrasah menggunakan pola kalimat nominal (Jumlah Ismiyah).'
+      },
+      {
+        id: 3,
+        file: 'materi3.html',
+        semester: 'sem1',
+        semesterLabel: 'Semester 1',
+        babArab: 'الدَّرْسُ الثَّالِثُ',
+        arabicTitle: 'الْهِوَايَةُ',
+        transliteration: 'Al-Hiwāyah',
+        indoTitle: 'Hobi & Kegemaran',
+        qawaid: 'Jumlah Fi’liyah (الْجُمْلَةُ الْفِعْلِيَّةُ)',
+        subbabCount: '6 Subbab • 25 Soal • 3 Game',
+        isReady: false,
+        kdSummary: 'Mendeskripsikan ragam hobi siswa madrasah dan menyusun kalimat verbal sederhana (Fi’il, Fa’il, Maf’ul Bih).'
+      },
+      {
+        id: 4,
+        file: 'materi4.html',
+        semester: 'sem2',
+        semesterLabel: 'Semester 2',
+        babArab: 'الدَّرْسُ الرَّابِعُ',
+        arabicTitle: 'الرِّيَاضَةُ',
+        transliteration: 'Ar-Riyāḍah',
+        indoTitle: 'Olahraga',
+        qawaid: 'أَنْ / لَنْ / لِـ + الفِعْلُ المُضَارِعُ',
+        subbabCount: '6 Subbab • 25 Soal • 3 Game',
+        isReady: false,
+        kdSummary: 'Mengenal macam-macam olahraga serta penerapan Amil Nawashib (An, Lan, Li) pada kata kerja bentuk sekarang.'
+      },
+      {
+        id: 5,
+        file: 'materi5.html',
+        semester: 'sem2',
+        semesterLabel: 'Semester 2',
+        babArab: 'الدَّرْسُ الْخَامِسُ',
+        arabicTitle: 'الْمِهْنَةُ',
+        transliteration: 'Al-Mihnah',
+        indoTitle: 'Profesi & Pekerjaan',
+        qawaid: 'Al-Masdar Ash-Sharih (الْمَصْدَرُ الصَّرِيحُ)',
+        subbabCount: '6 Subbab • 25 Soal • 3 Game',
+        isReady: false,
+        kdSummary: 'Mengidentifikasi profesi dan cita-cita di lingkungan masyarakat dengan kaidah bentuk kata dasar Masdar Sharih.'
+      },
+      {
+        id: 6,
+        file: 'materi6.html',
+        semester: 'sem2',
+        semesterLabel: 'Semester 2',
+        babArab: 'الدَّرْسُ السَّادِسُ',
+        arabicTitle: 'عِيَادَةُ الْمَرْضَى',
+        transliteration: "'Iyādatul Marḍā",
+        indoTitle: 'Menjenguk Orang Sakit',
+        qawaid: 'Fi’il Madhi (الْفِعْلُ الْمَاضِي)',
+        subbabCount: '6 Subbab • 25 Soal • 3 Game',
+        isReady: false,
+        kdSummary: 'Memahami adab serta doa menjenguk orang sakit dan menceritakan peristiwa lampau menggunakan Fi’il Madhi.'
+      }
+    ];
+
+    const BADGES_LIST = [
+      { id: 'b1', icon: '🌙', title: 'Thalib Pemula', desc: 'Bergabung di ARABI PLAY', minXp: 0 },
+      { id: 'b2', icon: '⏰', title: 'Sahabat Waktu', desc: 'Belajar Bab 1 As-Sā’ah', minXp: 25 },
+      { id: 'b3', icon: '📖', title: 'Hafizh Mufradat', desc: 'Kumpulkan 75 XP', minXp: 75 },
+      { id: 'b4', icon: '⭐', title: 'Bintang Latihan', desc: 'Kumpulkan 150 XP', minXp: 150 },
+      { id: 'b5', icon: '🎮', title: 'Juara Mini-Game', desc: 'Kumpulkan 250 XP', minXp: 250 },
+      { id: 'b6', icon: '🏆', title: 'Mumtaz Kelas VIII', desc: 'Kumpulkan 400 XP', minXp: 400 }
+    ];
+
+    // =========================================================================
+    // 3. SINKRONISASI GAMIFIKASI LOCALSTORAGE DENGAN MATERI1.HTML
+    // =========================================================================
+    function getSyncedState() {
+      let profile = {
+        name: 'Siswa MTs Kelas VIII',
+        studentClass: 'VIII-A MTs',
+        avatar: '🧑‍🎓'
+      };
+      try {
+        const savedProf = JSON.parse(localStorage.getItem('arabiPlay_profile') || 'null');
+        if (savedProf) profile = { ...profile, ...savedProf };
+      } catch (e) {}
+
+      let xp = 0;
+      let points = 0;
+      let bab1Pct = 0;
+      let subbabDone = 0;
+      let quizCorrect = 0;
+      let gamesDone = 0;
+      let chaptersPct = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+
+      try {
+        // Mendukung key 'arabiPlay_materi1', 'arabi_play_m1_state', maupun 'arabiPlayProgress'
+        const rawM1 = localStorage.getItem('arabiPlay_materi1')
+          || localStorage.getItem('arabi_play_m1_state')
+          || localStorage.getItem('arabiPlayProgress');
+
+        if (rawM1) {
+          const m1 = JSON.parse(rawM1);
+          xp = Number(m1.xp || m1.totalXP || 0);
+          points = Number(m1.points || m1.score || xp);
+          subbabDone = Array.isArray(m1.completedSections) ? m1.completedSections.length : Number(m1.subbabDone || 0);
+          quizCorrect = Array.isArray(m1.quizCorrectIds) ? m1.quizCorrectIds.length : Math.round((Number(m1.quizScore || 0) / 100) * 30);
+          gamesDone = Array.isArray(m1.completedGames) ? m1.completedGames.length : Number(m1.gamesDone || 0);
+          bab1Pct = Number(m1.progress || 0);
+        }
+
+        const directXp = Number(localStorage.getItem('arabiPlay_xp') || 0);
+        const directPoints = Number(localStorage.getItem('arabiPlay_points') || 0);
+        if (directXp > xp) xp = directXp;
+        if (directPoints > points) points = directPoints;
+
+        const mainState = JSON.parse(localStorage.getItem('arabiPlay_state') || 'null');
+        if (mainState) {
+          if (Number(mainState.xp || 0) > xp) xp = Number(mainState.xp);
+          if (Number(mainState.points || 0) > points) points = Number(mainState.points);
+          if (mainState.chapters) chaptersPct = { ...chaptersPct, ...mainState.chapters };
+        }
+
+        chaptersPct[1] = Math.max(chaptersPct[1] || 0, bab1Pct);
+      } catch (e) {}
+
+      const level = Math.max(1, Math.floor(xp / 100) + 1);
+      const overallPct = Math.round(Object.values(chaptersPct).reduce((acc, v) => acc + v, 0) / 6);
+      const unlockedBadges = BADGES_LIST.filter(b => xp >= b.minXp).length;
+
+      return {
+        profile,
+        xp,
+        points,
+        level,
+        bab1Pct: chaptersPct[1],
+        subbabDone,
+        quizCorrect,
+        gamesDone,
+        chaptersPct,
+        overallPct,
+        unlockedBadges
+      };
+    }
+
+    function refreshAllUI() {
+      const s = getSyncedState();
+
+      // Header & Hero
+      document.getElementById('hdr-level').textContent = s.level;
+      document.getElementById('hdr-xp').textContent = s.xp;
+      document.getElementById('hdr-avatar').textContent = s.profile.avatar;
+      document.getElementById('hdr-name').textContent = s.profile.name;
+      document.getElementById('hero-student-name').textContent = s.profile.name;
+
+      // Bab 1 Hero Progress
+      document.getElementById('dash-bab1-pct').textContent = `${s.bab1Pct}%`;
+      document.getElementById('dash-bab1-bar').style.width = `${s.bab1Pct}%`;
+      document.getElementById('dash-bab1-sub').textContent = `${s.subbabDone}/6`;
+      document.getElementById('dash-bab1-quiz').textContent = `${s.quizCorrect}/30`;
+      document.getElementById('dash-bab1-game').textContent = `${s.gamesDone}/4`;
+
+      // Statistik Ringkasan
+      document.getElementById('stat-xp').textContent = s.xp;
+      document.getElementById('stat-level').textContent = s.level;
+      document.getElementById('stat-points').textContent = s.points;
+      document.getElementById('stat-overall-pct').textContent = s.overallPct;
+      document.getElementById('stat-badges').textContent = s.unlockedBadges;
+
+      // Render 6 Materi di Dashboard & Tab Materi
+      renderDashboardChapters(s.chaptersPct);
+      renderCatalogChapters('all', s.chaptersPct);
+
+      // Render Profile Tab
+      document.getElementById('prof-avatar-input').value = s.profile.avatar;
+      document.getElementById('prof-name-input').value = s.profile.name;
+      document.getElementById('prof-class-input').value = s.profile.studentClass;
+      highlightAvatarButton(s.profile.avatar);
+      renderProfileBadgesAndRecap(s);
+    }
+
+    function renderDashboardChapters(chaptersPct) {
+      const grid = document.getElementById('dashboard-chapters-grid');
+      grid.innerHTML = CHAPTERS_DATA.map(c => {
+        const pct = chaptersPct[c.id] || 0;
+        const isFirst = c.id === 1;
+        return `
+          <article class="glass-panel glass-card-hover rounded-3xl p-5 flex flex-col justify-between ${isFirst ? 'border-amber-500/45 ring-1 ring-amber-500/20' : ''}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold border ${
+                  isFirst
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35'
+                    : 'bg-sky-400/15 text-sky-300 border-sky-400/30'
+                }">
+                  ${isFirst ? 'Aktif • Siap Belajar' : c.semesterLabel}
+                </span>
+                <span class="text-[11px] text-slate-400 font-semibold">${c.subbabCount}</span>
+              </div>
+
+              <div class="bg-navy-950/85 rounded-2xl p-4 border border-white/10 text-right">
+                <p class="arabic-text text-xs text-sky-300">${c.babArab}</p>
+                <h4 class="arabic-text text-2xl sm:text-3xl font-bold text-white mt-0.5">${c.arabicTitle}</h4>
+                <p class="text-xs italic text-amber-400 font-semibold text-left mt-1">${c.transliteration}</p>
+              </div>
+
+              <div class="mt-3.5">
+                <h5 class="text-base font-extrabold text-white">Bab ${c.id}: ${c.indoTitle}</h5>
+                <p class="text-[11px] text-sky-300 font-semibold mt-1">
+                  <i class="fa-solid fa-spell-check mr-1"></i>Qawaid: ${c.qawaid}
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 space-y-3">
+              <div>
+                <div class="flex items-center justify-between text-[11px] mb-1">
+                  <span class="text-slate-400">Progres Belajar</span>
+                  <span class="font-extrabold ${pct > 0 ? 'text-emerald-400' : 'text-slate-400'}">${pct}%</span>
+                </div>
+                <div class="w-full h-1.5 bg-navy-950 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-sky-400 to-amber-400 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                </div>
+              </div>
+
+              <a href="${c.file}" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 transition ${
+                isFirst
+                  ? 'bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-navy-950 shadow-lg shadow-amber-500/20'
+                  : 'bg-white/10 hover:bg-sky-400 hover:text-navy-950 text-white border border-white/15'
+              }">
+                <span>Buka Materi ${c.id}</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 4. TAB 2: KATALOG LENGKAP MATERI (FILTER & KOMPETENSI DASAR)
+    // =========================================================================
+    let currentCatalogFilter = 'all';
+
+    function filterCatalog(filterKey, btnEl) {
+      currentCatalogFilter = filterKey;
+      document.querySelectorAll('.cat-filter-btn').forEach(b => {
+        b.className = 'cat-filter-btn px-3.5 py-2 rounded-xl bg-white/10 text-slate-300 font-bold text-xs cursor-pointer';
+      });
+      if (btnEl) {
+        btnEl.className = 'cat-filter-btn px-3.5 py-2 rounded-xl bg-amber-500 text-navy-950 font-extrabold text-xs cursor-pointer';
+      }
+      const s = getSyncedState();
+      renderCatalogChapters(filterKey, s.chaptersPct);
+    }
+
+    function renderCatalogChapters(filterKey, chaptersPct) {
+      const list = document.getElementById('catalog-chapters-list');
+      const filtered = CHAPTERS_DATA.filter(c => {
+        if (filterKey === 'sem1') return c.semester === 'sem1';
+        if (filterKey === 'sem2') return c.semester === 'sem2';
+        if (filterKey === 'active') return c.id === 1 || (chaptersPct[c.id] || 0) > 0;
+        return true;
+      });
+
+      list.innerHTML = filtered.map(c => {
+        const pct = chaptersPct[c.id] || 0;
+        return `
+          <div class="bg-navy-950/80 rounded-2xl p-5 border border-white/10 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-extrabold">
+                  Bab ${c.id} • ${c.semesterLabel}
+                </span>
+                <span class="text-xs font-extrabold ${pct > 0 ? 'text-emerald-400' : 'text-slate-400'}">Progres: ${pct}%</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h4 class="text-base sm:text-lg font-extrabold text-white">${c.indoTitle}</h4>
+                  <p class="text-xs italic text-amber-300">${c.transliteration}</p>
+                </div>
+                <span class="arabic-text text-2xl sm:text-3xl font-bold text-sky-300">${c.arabicTitle}</span>
+              </div>
+
+              <div class="p-3 rounded-xl bg-navy-900 border border-white/5 text-xs text-slate-300 leading-relaxed">
+                <strong class="text-sky-300 block mb-0.5">Kompetensi Dasar (KMA 183):</strong>
+                ${c.kdSummary}
+              </div>
+
+              <p class="text-[11px] text-amber-300/90 font-semibold">
+                <i class="fa-solid fa-book-bookmark mr-1"></i>Struktur Tata Bahasa: ${c.qawaid}
+              </p>
+            </div>
+
+            <a href="${c.file}" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-400 to-sky-300 hover:from-amber-400 hover:to-amber-300 text-navy-950 font-extrabold text-xs text-center transition">
+              Masuk ke Halaman ${c.file} →
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. TAB 3: PROFILE SISWA, LENCANA & RESET PROGRES
+    // =========================================================================
+    function pickAvatar(emoji) {
+      document.getElementById('prof-avatar-input').value = emoji;
+      highlightAvatarButton(emoji);
+    }
+
+    function highlightAvatarButton(emoji) {
+      document.querySelectorAll('.av-btn').forEach(btn => {
+        if (btn.textContent.trim() === emoji) {
+          btn.classList.add('border-amber-400', 'bg-amber-500/20', 'scale-105');
+        } else {
+          btn.classList.remove('border-amber-400', 'bg-amber-500/20', 'scale-105');
+        }
+      });
+    }
+
+    function saveStudentProfile(e) {
+      e.preventDefault();
+      const data = {
+        avatar: document.getElementById('prof-avatar-input').value || '🧑‍🎓',
+        name: document.getElementById('prof-name-input').value.trim() || 'Siswa MTs Kelas VIII',
+        studentClass: document.getElementById('prof-class-input').value.trim() || 'VIII-A MTs'
+      };
+      try {
+        localStorage.setItem('arabiPlay_profile', JSON.stringify(data));
+      } catch (err) {}
+      refreshAllUI();
+      showToast('Profil siswa berhasil disimpan!', 'success');
+    }
+
+    function renderProfileBadgesAndRecap(state) {
+      document.getElementById('profile-badges-grid').innerHTML = BADGES_LIST.map(b => {
+        const unlocked = state.xp >= b.minXp;
+        return `
+          <div class="p-3 rounded-2xl text-center border ${
+            unlocked ? 'bg-navy-950/90 border-amber-500/35' : 'bg-navy-950/40 border-white/5 opacity-45 grayscale'
+          }">
+            <div class="text-2xl mb-1">${b.icon}</div>
+            <p class="text-xs font-extrabold text-white">${b.title}</p>
+            <p class="text-[10px] text-slate-400 mt-0.5">${b.desc}</p>
+            <span class="inline-block mt-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+              unlocked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/5 text-slate-400'
+            }">
+              ${unlocked ? 'Diraih ✓' : `${b.minXp} XP`}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('profile-chapters-recap').innerHTML = CHAPTERS_DATA.map(c => {
+        const pct = state.chaptersPct[c.id] || 0;
+        return `
+          <div class="flex items-center justify-between py-1.5 border-b border-white/5 last:border-none">
+            <span class="text-slate-300">Bab ${c.id}: <strong class="text-white">${c.indoTitle}</strong> (<span class="arabic-text text-amber-300">${c.arabicTitle}</span>)</span>
+            <span class="font-extrabold ${pct > 0 ? 'text-emerald-400' : 'text-slate-400'}">${pct}%</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openConfirmResetModal() {
+      const m = document.getElementById('modal-confirm-reset');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function executeResetProgress() {
+      try {
+        [
+          'arabiPlay_state', 'arabiPlay_materi1', 'arabi_play_m1_state',
+          'arabiPlayProgress', 'arabiPlay_xp', 'arabiPlay_points'
+        ].forEach(k => localStorage.removeItem(k));
+      } catch (e) {}
+      closeModal('modal-confirm-reset');
+      refreshAllUI();
+      showToast('Seluruh progres belajar berhasil direset ke 0.', 'success');
+    }
+
+    // =========================================================================
+    // 6. NAVIGASI FOOTER 3 TOMBOL & MODAL INFO AUDIO
+    // =========================================================================
+    function switchMainTab(tabName) {
+      ['dashboard', 'materi', 'profile'].forEach(t => {
+        document.getElementById(`tab-view-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`footer-tab-${t}`);
+        btn.className = t === tabName
+          ? 'flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/35 transition cursor-pointer'
+          : 'flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl text-slate-400 hover:text-white hover:bg-white/5 border border-transparent transition cursor-pointer';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAudioInfoModal() {
+      const body = document.getElementById('modal-audio-info-body');
+      body.innerHTML = DASHBOARD_AUDIO_MAP.map(item => `
+        <div class="p-4 rounded-2xl bg-navy-950/90 border border-white/10 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-xs font-extrabold">#${item.num}</span>
+              <code class="text-sky-300 font-mono text-xs">${item.rawPath}</code>
+            </div>
+            <button onclick="playDashboardAudio(${item.num})" class="px-3 py-1.5 rounded-xl bg-sky-400/20 hover:bg-sky-400/30 text-sky-300 text-xs font-extrabold cursor-pointer">
+              <i class="fa-solid fa-play mr-1"></i>Uji Audio
+            </button>
+          </div>
+          <p class="arabic-text text-xl font-bold text-white">${item.arabic}</p>
+          <p class="text-xs text-slate-300">${item.meaning}</p>
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('modal-audio-info');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderMap = {
+        mp3: 'border-sky-400/45 text-sky-200',
+        fallback: 'border-amber-500/45 text-amber-200',
+        success: 'border-emerald-400/45 text-emerald-200',
+        info: 'border-white/20 text-slate-200'
+      };
+      const iconMap = {
+        mp3: 'fa-file-audio text-sky-400',
+        fallback: 'fa-volume-high text-amber-400',
+        success: 'fa-circle-check text-emerald-400',
+        info: 'fa-circle-info text-slate-300'
+      };
+
+      toast.className = `pointer-events-auto bg-navy-900/95 backdrop-blur-md border ${borderMap[type] || borderMap.info} px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 text-xs font-semibold transition-all duration-300`;
+      toast.innerHTML = `<i class="fa-solid ${iconMap[type] || iconMap.info}"></i><span class="truncate">${msg}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 250);
+      }, 2500);
+    }
+
+    // =========================================================================
+    // 7. INISIALISASI HALAMAN
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDashboardAudioCards();
+      refreshAllUI();
+    });
+
+    window.addEventListener('focus', refreshAllUI);
+    window.addEventListener('storage', refreshAllUI);
+  </script>
+</body>
+</html>
